@@ -8,7 +8,8 @@ Static GitHub Pages-compatible ECG interpretation game.
 - Single-lead and 12-lead display modes
 - Multiple-choice mode
 - Free-text mode
-- Optional OpenAI API judging for free-text answers
+- Fast local free-text judging with exact, fuzzy, and token-overlap matching
+- Optional in-browser Transformers.js semantic judging for free-text answers
 - Mobile-friendly layout
 
 ## GitHub Pages deployment
@@ -17,18 +18,16 @@ Static GitHub Pages-compatible ECG interpretation game.
    - `index.html`
    - `styles.css`
    - `app.js`
-2. In GitHub, go to **Settings → Pages**.
+2. In GitHub, go to **Settings -> Pages**.
 3. Set **Deploy from branch**.
 4. Choose your branch, usually `main`, and root folder `/`.
 5. Open the GitHub Pages URL after deployment finishes.
 
-## OpenAI free-text judging
+## Free-text judging
 
-Free-text mode can use the OpenAI API directly from the browser if the user enters an API key.
+Free-text mode is fully static and does not use secrets, API keys, or a server.
 
-Important: for a public website, putting an API key into a browser app is not secure. For real deployment, use a small backend/proxy so the key is not exposed to users.
-
-Without an API key, the app falls back to simple local alias matching.
+The default checker uses exact alias matching, token overlap, and Levenshtein similarity. The optional semantic checker downloads a small Transformers.js model to the browser and falls back to local fuzzy matching if the model cannot load or returns an inconclusive score.
 
 ## Disclaimer
 

@@ -12,6 +12,7 @@ const ECG = (() => {
     {
       id: "normal_sinus",
       label: "Normal sinus rhythm",
+      category: "rhythm",
       difficulty: "basic",
       aliases: ["normal", "sinus rhythm", "normal sinus"],
       explanation: "Regular RR intervals, clear P wave before each narrow QRS, and a physiologic rate."
@@ -19,6 +20,7 @@ const ECG = (() => {
     {
       id: "atrial_fibrillation",
       label: "Atrial fibrillation",
+      category: "arrhythmia",
       difficulty: "basic",
       aliases: ["af", "afib", "atrial fibrillation", "irregularly irregular"],
       explanation: "Irregularly irregular RR intervals, absent organized P waves, and fibrillatory baseline activity."
@@ -26,6 +28,7 @@ const ECG = (() => {
     {
       id: "atrial_flutter",
       label: "Atrial flutter with variable block",
+      category: "arrhythmia",
       difficulty: "advanced",
       aliases: ["flutter", "atrial flutter", "sawtooth", "variable block"],
       explanation: "Sawtooth flutter waves with ventricular conduction that is not perfectly fixed."
@@ -33,20 +36,30 @@ const ECG = (() => {
     {
       id: "svt",
       label: "Supraventricular tachycardia",
+      category: "arrhythmia",
       difficulty: "basic",
       aliases: ["svt", "avnrt", "narrow complex tachycardia"],
       explanation: "Regular narrow-complex tachycardia with P waves hidden or retrograde."
     },
     {
-      id: "vt",
-      label: "Monomorphic ventricular tachycardia",
+      id: "ventricular_tachycardia",
+      label: "Ventricular Tachycardia",
+      category: "arrhythmia",
       difficulty: "basic",
-      aliases: ["vt", "ventricular tachycardia", "monomorphic vt", "wide complex tachycardia"],
+      aliases: [
+        "vt",
+        "v tach",
+        "v-tach",
+        "ventricular tachycardia",
+        "wide complex tachycardia",
+        "monomorphic vt"
+      ],
       explanation: "Regular fast wide-complex rhythm with no clear organized P-QRS relationship."
     },
     {
       id: "complete_heart_block",
       label: "Complete heart block",
+      category: "arrhythmia",
       difficulty: "advanced",
       aliases: ["third degree av block", "complete av block", "complete heart block", "chb"],
       explanation: "Atria and ventricles beat independently; P waves march through unrelated to QRS complexes."
@@ -54,6 +67,7 @@ const ECG = (() => {
     {
       id: "stemi_inferior",
       label: "Inferior STEMI",
+      category: "ischemia",
       difficulty: "advanced",
       aliases: ["inferior stemi", "st elevation mi", "inferior myocardial infarction", "stemi"],
       explanation: "ST elevation is strongest in inferior leads II, III, and aVF with reciprocal depression in I/aVL."
@@ -61,6 +75,7 @@ const ECG = (() => {
     {
       id: "hyperkalemia",
       label: "Hyperkalemia pattern",
+      category: "metabolic",
       difficulty: "advanced",
       aliases: ["hyperkalemia", "peaked t waves", "tall peaked t waves"],
       explanation: "Tall narrow peaked T waves with reduced/flattened P waves and mild QRS widening."
@@ -185,7 +200,7 @@ const ECG = (() => {
       return { t, y, meta: `${hr} bpm, regular narrow complex` };
     }
 
-    if (caseId === "vt") {
+    if (caseId === "ventricular_tachycardia") {
       const hr = 135 + Math.floor(rng() * 35);
       const rr = 60 / hr;
       for (let rt = 0.55; rt < duration; rt += rr) {
@@ -300,7 +315,30 @@ const state = {
   score: 0,
   total: 0,
   answered: false,
+  classifier: null,
+  classifierPromise: null,
+  classifierReady: false,
+  classifierFailed: false,
+  transformersModule: null,
 };
+
+const TRANSFORMERS_JS_URL = "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/+esm";
+
+window.addEventListener("error", event => {
+  const feedback = document.getElementById("feedback");
+  if (feedback) {
+    feedback.className = "feedback bad";
+    feedback.textContent = `App error: ${event.message}`;
+  }
+});
+
+window.addEventListener("unhandledrejection", event => {
+  const feedback = document.getElementById("feedback");
+  if (feedback) {
+    feedback.className = "feedback bad";
+    feedback.textContent = `App error: ${event.reason?.message || event.reason}`;
+  }
+});
 
 const els = {
   mode: document.getElementById("modeSelect"),
@@ -316,12 +354,12 @@ const els = {
   newBtn: document.getElementById("newBtn"),
   revealBtn: document.getElementById("revealBtn"),
   submitFree: document.getElementById("submitFreeBtn"),
+  debugAnswer: document.getElementById("debugAnswer"),
   caseTitle: document.getElementById("caseTitle"),
   caseMeta: document.getElementById("caseMeta"),
   leadBadge: document.getElementById("leadBadge"),
-  apiKey: document.getElementById("apiKeyInput"),
-  model: document.getElementById("modelInput"),
-  saveApi: document.getElementById("saveApiBtn"),
+  judge: document.getElementById("judgeSelect"),
+  judgeStatus: document.getElementById("judgeStatus"),
 };
 
 function chooseCase() {
@@ -364,6 +402,7 @@ function newCase() {
 
   els.caseTitle.textContent = "Interpret this ECG";
   els.caseMeta.textContent = base.meta;
+  els.debugAnswer.textContent = `Debug answer: ${diagnosis.label}`;
   els.freeText.value = "";
   els.explanation.textContent = "";
   setFeedback("Choose or enter a diagnosis.");
@@ -398,6 +437,7 @@ function renderAnswerMode() {
   const free = els.mode.value === "free";
   els.mcqArea.classList.toggle("hidden", free);
   els.freeTextArea.classList.toggle("hidden", !free);
+  updateSubmitAvailability();
 
   if (!free) {
     const grid = document.createElement("div");
@@ -442,44 +482,195 @@ function revealAnswer() {
   setFeedback(`Answer: ${state.current.diagnosis.label}`, "warn");
 }
 
-function localTextJudge(answer, diagnosis) {
-  const a = answer.toLowerCase().trim();
-  if (!a) return false;
-  return [diagnosis.label, ...diagnosis.aliases].some(x => a.includes(x.toLowerCase()));
+function normalizeAnswer(s) {
+  return s
+    .toLowerCase()
+    .replace(/[-_/]/g, " ")
+    .replace(/[^\w\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-async function openAiJudge(answer, diagnosis) {
-  const apiKey = els.apiKey.value.trim();
-  const model = els.model.value.trim() || "gpt-4.1-mini";
-  if (!apiKey) return { ok: localTextJudge(answer, diagnosis), source: "local" };
+function levenshteinDistance(a, b) {
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  const curr = new Array(b.length + 1);
 
-  const prompt = `You are judging an ECG training answer. Correct diagnosis: ${diagnosis.label}. Accepted aliases: ${diagnosis.aliases.join(", ")}. Student answer: ${answer}. Decide if the student answer is clinically equivalent or acceptably close. Return only JSON: {"correct":true/false,"reason":"short reason"}`;
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      curr[j] = Math.min(
+        curr[j - 1] + 1,
+        prev[j] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    prev.splice(0, prev.length, ...curr);
+  }
 
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({
-      model,
-      messages: [
-        { role: "system", content: "You are a strict but fair medical ECG answer judge. Return valid JSON only." },
-        { role: "user", content: prompt }
-      ],
-      temperature: 0
+  return prev[b.length];
+}
+
+function similarityScore(a, b) {
+  if (!a && !b) return 1;
+  if (!a || !b) return 0;
+  return 1 - levenshteinDistance(a, b) / Math.max(a.length, b.length);
+}
+
+function tokenOverlap(answer, candidate) {
+  const answerTokens = new Set(answer.split(" ").filter(Boolean));
+  const candidateTokens = candidate.split(" ").filter(Boolean);
+  if (candidateTokens.length < 2 || answerTokens.size === 0) return 0;
+  const matches = candidateTokens.filter(token => answerTokens.has(token)).length;
+  return matches / candidateTokens.length;
+}
+
+function fuzzyJudge(answer, diagnosis) {
+  const normalizedAnswer = normalizeAnswer(answer);
+  const candidates = [diagnosis.label, ...diagnosis.aliases].map(value => ({
+    raw: value,
+    normalized: normalizeAnswer(value)
+  }));
+
+  const exact = candidates.find(candidate => candidate.normalized === normalizedAnswer);
+  if (exact) {
+    return {
+      correct: true,
+      confidence: 1,
+      method: "exact",
+      acceptedAs: diagnosis.label,
+      reason: exact.raw === diagnosis.label ? "Matched diagnosis label" : `Matched alias: ${exact.raw}`
+    };
+  }
+
+  let best = { raw: diagnosis.label, similarity: 0, overlap: 0 };
+  for (const candidate of candidates) {
+    const similarity = similarityScore(normalizedAnswer, candidate.normalized);
+    const overlap = tokenOverlap(normalizedAnswer, candidate.normalized);
+    if (Math.max(similarity, overlap) > Math.max(best.similarity, best.overlap)) {
+      best = { raw: candidate.raw, similarity, overlap };
+    }
+  }
+
+  const correct = best.similarity >= 0.82 || best.overlap >= 0.75;
+  const confidence = Math.max(best.similarity, best.overlap);
+  const reason = best.similarity >= 0.82
+    ? `Similar to: ${best.raw}`
+    : best.overlap >= 0.75
+      ? `Token overlap with: ${best.raw}`
+      : `Closest match: ${best.raw}`;
+
+  return {
+    correct,
+    confidence: Number(confidence.toFixed(2)),
+    method: "fuzzy",
+    acceptedAs: diagnosis.label,
+    reason
+  };
+}
+
+function setJudgeStatus(text) {
+  els.judgeStatus.textContent = text;
+}
+
+function updateSubmitAvailability() {
+  const semanticSelected = els.judge.value === "transformers";
+  els.submitFree.disabled = semanticSelected && state.classifierPromise && !state.classifierReady && !state.classifierFailed;
+}
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      setTimeout(() => reject(new Error("Model load timed out; using fuzzy matching.")), ms);
     })
-  });
+  ]);
+}
 
-  if (!res.ok) throw new Error(`OpenAI API error ${res.status}`);
-  const data = await res.json();
-  const text = data.choices?.[0]?.message?.content ?? "{}";
-  const parsed = JSON.parse(text);
-  return { ok: !!parsed.correct, reason: parsed.reason || "", source: "openai" };
+async function ensureClassifier() {
+  if (state.classifierReady) return state.classifier;
+  if (state.classifierFailed) return null;
+  if (!navigator.onLine) {
+    state.classifierFailed = true;
+    setJudgeStatus("Offline; using fast local matching.");
+    return null;
+  }
+
+  if (!state.classifierPromise) {
+    setJudgeStatus("Loading local AI model...");
+    state.classifierPromise = import(TRANSFORMERS_JS_URL).then(module => {
+      state.transformersModule = module;
+      return module.pipeline(
+        "zero-shot-classification",
+        "Xenova/mobilebert-uncased-mnli"
+      );
+    });
+  }
+
+  updateSubmitAvailability();
+
+  try {
+    state.classifier = await withTimeout(state.classifierPromise, 20000);
+    state.classifierReady = true;
+    setJudgeStatus("Local AI model ready.");
+    return state.classifier;
+  } catch (err) {
+    state.classifierFailed = true;
+    setJudgeStatus(`${err.message || "Model failed to load."} Fallback: fast local matching.`);
+    return null;
+  } finally {
+    updateSubmitAvailability();
+  }
+}
+
+async function transformersJudge(answer, diagnosis) {
+  const classifier = await ensureClassifier();
+  if (!classifier) {
+    const fallback = fuzzyJudge(answer, diagnosis);
+    return { ...fallback, reason: `AI unavailable. ${fallback.reason}` };
+  }
+
+  try {
+    const candidateLabels = ECG.diagnoses.map(dx => dx.label);
+    const result = await classifier(answer, candidateLabels);
+    const topLabel = Array.isArray(result.labels) ? result.labels[0] : "";
+    const score = Array.isArray(result.scores) ? result.scores[0] : 0;
+
+    if (topLabel === diagnosis.label && score >= 0.55) {
+      return {
+        correct: true,
+        confidence: Number(score.toFixed(2)),
+        method: "transformers",
+        acceptedAs: diagnosis.label,
+        reason: `Top semantic match: ${topLabel}`
+      };
+    }
+
+    if (score < 0.55) {
+      const fallback = fuzzyJudge(answer, diagnosis);
+      return { ...fallback, reason: `AI score inconclusive. ${fallback.reason}` };
+    }
+
+    return {
+      correct: false,
+      confidence: Number(score.toFixed(2)),
+      method: "transformers",
+      acceptedAs: topLabel || "Unclear",
+      reason: topLabel ? `Top semantic match: ${topLabel}` : "No semantic match returned"
+    };
+  } catch (err) {
+    const fallback = fuzzyJudge(answer, diagnosis);
+    return { ...fallback, reason: `AI check failed. ${fallback.reason}` };
+  }
+}
+
+async function judgeFreeText(answer, diagnosis) {
+  if (els.judge.value === "transformers") return transformersJudge(answer, diagnosis);
+  return fuzzyJudge(answer, diagnosis);
 }
 
 async function submitFreeText() {
   if (state.answered) return;
+  if (els.submitFree.disabled) return;
   const answer = els.freeText.value.trim();
   if (!answer) {
     setFeedback("Enter a diagnosis first.", "warn");
@@ -488,28 +679,22 @@ async function submitFreeText() {
   els.submitFree.disabled = true;
   setFeedback("Checking answer...", "neutral");
   try {
-    const result = await openAiJudge(answer, state.current.diagnosis);
-    finishAnswer(result.ok, result.ok ? "Correct." : `Incorrect. Answer: ${state.current.diagnosis.label}`);
-    if (result.reason) els.explanation.textContent += ` Judge: ${result.reason}`;
-    if (result.source === "local") els.explanation.textContent += " OpenAI key not set; used local alias matching.";
-  } catch (err) {
-    const ok = localTextJudge(answer, state.current.diagnosis);
-    finishAnswer(ok, ok ? "Correct." : `Incorrect. Answer: ${state.current.diagnosis.label}`);
-    els.explanation.textContent += ` OpenAI check failed; used local fallback. ${err.message}`;
+    const result = await judgeFreeText(answer, state.current.diagnosis);
+    finishAnswer(result.correct, result.correct ? "Correct." : `Incorrect. Answer: ${state.current.diagnosis.label}`);
+    els.explanation.textContent += ` Judge: ${result.reason} (${result.method}, confidence ${result.confidence}).`;
   } finally {
     els.submitFree.disabled = false;
+    updateSubmitAvailability();
   }
 }
 
-function loadSettings() {
-  els.apiKey.value = localStorage.getItem("ecgTrainerOpenAiKey") || "";
-  els.model.value = localStorage.getItem("ecgTrainerOpenAiModel") || "gpt-4.1-mini";
-}
-
-function saveSettings() {
-  localStorage.setItem("ecgTrainerOpenAiKey", els.apiKey.value.trim());
-  localStorage.setItem("ecgTrainerOpenAiModel", els.model.value.trim() || "gpt-4.1-mini");
-  setFeedback("API settings saved locally in this browser.", "ok");
+function handleJudgeChange() {
+  if (els.judge.value === "transformers") {
+    ensureClassifier();
+  } else {
+    setJudgeStatus("");
+    updateSubmitAvailability();
+  }
 }
 
 els.newBtn.addEventListener("click", newCase);
@@ -518,8 +703,7 @@ els.mode.addEventListener("change", renderAnswerMode);
 els.leadMode.addEventListener("change", renderCanvases);
 els.difficulty.addEventListener("change", newCase);
 els.submitFree.addEventListener("click", submitFreeText);
-els.saveApi.addEventListener("click", saveSettings);
+els.judge.addEventListener("change", handleJudgeChange);
 window.addEventListener("resize", () => renderCanvases());
 
-loadSettings();
 newCase();

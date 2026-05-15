@@ -45,15 +45,15 @@
         </select>
       </div>
 
-      <details class="api-box">
-        <summary>OpenAI judge settings</summary>
-        <p class="muted">Used only for free-text mode. The key stays in this browser. For public teaching, use a backend proxy instead of exposing an API key client-side.</p>
-        <label for="apiKeyInput">OpenAI API key</label>
-        <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" />
-        <label for="modelInput">Model</label>
-        <input id="modelInput" type="text" value="gpt-4.1-mini" />
-        <button id="saveApiBtn" class="secondary">Save locally</button>
-      </details>
+      <div class="judge-box">
+        <label for="judgeSelect">Answer checking</label>
+        <select id="judgeSelect">
+          <option value="fuzzy">Fast local matching</option>
+          <option value="transformers">AI semantic matching - runs in browser</option>
+        </select>
+        <p class="muted">AI semantic matching downloads a small model to your browser. No API key or server is used.</p>
+        <p id="judgeStatus" class="muted" aria-live="polite"></p>
+      </div>
 
       <button id="newBtn" class="primary">New ECG</button>
       <button id="revealBtn" class="secondary">Reveal answer</button>
@@ -71,6 +71,8 @@
     </section>
 
     <section class="panel answer-section" aria-label="Answer area">
+      <div id="debugAnswer" class="debug-answer"></div>
+
       <div id="mcqArea" class="answer-area"></div>
 
       <div id="freeTextArea" class="answer-area hidden">
@@ -88,6 +90,6 @@
     <p>Synthetic ECGs only. Not a medical device and not for patient care.</p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
