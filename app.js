@@ -367,7 +367,6 @@ const els = {
   score: document.getElementById("scoreText"),
   newBtn: document.getElementById("newBtn"),
   submitFree: document.getElementById("submitFreeBtn"),
-  debugAnswer: document.getElementById("debugAnswer"),
   caseTitle: document.getElementById("caseTitle"),
   caseMeta: document.getElementById("caseMeta"),
   leadBadge: document.getElementById("leadBadge"),
@@ -413,7 +412,6 @@ function newCase() {
 
   els.caseTitle.textContent = "Interpret this ECG";
   els.caseMeta.textContent = base.meta;
-  els.debugAnswer.textContent = `Debug answer: ${diagnosis.label}`;
   els.freeText.value = "";
   els.explanation.textContent = "";
   setFeedback("Choose or enter a diagnosis.");

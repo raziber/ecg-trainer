@@ -268,17 +268,6 @@ button:disabled:hover { background: var(--surface); color: var(--text); }
 
 .answer-section { padding: 16px 22px; }
 
-.debug-answer {
-  margin-bottom: 12px;
-  padding: 6px 10px;
-  background: var(--warn-bg);
-  color: var(--warn-fg);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  border-left: 3px solid var(--warn-fg);
-}
-.debug-answer:empty { display: none; }
-
 .answer-area { display: grid; gap: 10px; }
 .options-grid {
   display: grid;
