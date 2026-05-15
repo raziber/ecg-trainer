@@ -154,6 +154,32 @@ body {
 
 .row { display: grid; gap: 6px; }
 
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--line);
+}
+.segmented .seg {
+  border: none;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 7px 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.segmented .seg:last-child { border-right: none; }
+.segmented .seg:hover { background: var(--hover); color: var(--text); }
+.segmented .seg.active {
+  background: var(--text);
+  color: var(--bg);
+}
+.segmented .seg.active:hover { background: var(--accent); color: white; }
+
 label {
   font-family: "IBM Plex Mono", monospace;
   font-size: 10px;
@@ -364,12 +390,41 @@ button:disabled:hover { background: var(--surface); color: var(--text); }
 }
 .explanation:empty { display: none; }
 
+.report {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--line2);
+  border-left: 3px solid var(--line);
+  color: var(--explanation-fg);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.report .report-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+#mcqArea { gap: 10px; }
+#submitMcqBtn { justify-self: start; min-width: 120px; }
+
 footer {
   height: 40px;
   border-top: 1px solid var(--line);
   padding: 12px 24px;
   text-align: center;
   background: var(--surface);
+}
+footer {
+  height: auto;
+  min-height: 40px;
+  padding: 10px 24px;
 }
 footer p {
   font-family: "IBM Plex Mono", monospace;
@@ -378,6 +433,14 @@ footer p {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+footer p + p {
+  margin-top: 3px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 9px;
+  opacity: 0.85;
+}
+footer a { color: inherit; text-decoration: underline; }
 
 @media (max-width: 880px) {
   .layout {

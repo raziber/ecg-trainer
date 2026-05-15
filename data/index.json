@@ -1,0 +1,4981 @@
+{
+  "version": 1,
+  "sample_rate": 500,
+  "n_samples": 5000,
+  "n_leads": 12,
+  "lead_order": [
+    "I",
+    "II",
+    "III",
+    "aVR",
+    "aVL",
+    "aVF",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "scale": 1000.0,
+  "diagnoses": [
+    "normal_sinus",
+    "atrial_fibrillation",
+    "atrial_flutter",
+    "sinus_tachycardia",
+    "sinus_bradycardia",
+    "first_degree_av_block",
+    "high_grade_av_block",
+    "lbbb",
+    "rbbb",
+    "lvh",
+    "inferior_mi",
+    "anterior_mi",
+    "ischemia"
+  ],
+  "level_dx": {
+    "1": [
+      "normal_sinus",
+      "atrial_fibrillation",
+      "atrial_flutter",
+      "sinus_tachycardia",
+      "sinus_bradycardia"
+    ],
+    "2": [
+      "first_degree_av_block",
+      "high_grade_av_block",
+      "lbbb",
+      "rbbb",
+      "lvh"
+    ],
+    "3": [
+      "inferior_mi",
+      "anterior_mi",
+      "ischemia"
+    ]
+  },
+  "records": [
+    {
+      "id": 17,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 56,
+      "sex": "M",
+      "hr": 141,
+      "report": "vorhof:hf  280 tachykardes vorhofflimmern ueberdrehter linkstyp qrs(t) abnormal    inferiorer infarkt     alter unbest."
+    },
+    {
+      "id": 18,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 56,
+      "sex": "M",
+      "hr": 136,
+      "report": "vorhofflattern 2:1 \u00dcberleitung,jetzt nach isoptin 2amp+ 1 amp digitalis teilweise 3:1 .vorhof:ca. hf:265 linkstyp st-senkung ii  iii avf  v4-v6  bei tachycardie"
+    },
+    {
+      "id": 20,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 56,
+      "sex": "M",
+      "hr": 140,
+      "report": "supraventrikul\u00c4re ersatzsystole(n) interponierte supraventrikul\u00c4re extrasystole(n) supraventrikul\u00c4re tachykardie linkstyp rechtsschenkelblock qrs(t) abnormal    inferiorer infarkt     alter unbest."
+    },
+    {
+      "id": 23,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 56,
+      "sex": "M",
+      "hr": 128,
+      "report": "2:1 \u00dcberleitung bei vorhofflattern,jetzt unter 3x1  cordichin + 1x1 novodigal 0,2 etwas langsamer hf von 140 auf 128,sonst unver\u00c4ndert."
+    },
+    {
+      "id": 34,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 56,
+      "sex": "M",
+      "hr": 133,
+      "report": "erneut vorhofflattern unter 3x1 cordichin ,1x0,2 novod. und neu 1x1/2 tensobon 25 mg (danach anamnestisch  kurzer schwei\u00e1ausbruch ,langsamer puls--seither wider hoher puls um 125! dh. umgesprungen. q"
+    },
+    {
+      "id": 46,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 40,
+      "sex": "M",
+      "hr": 83,
+      "report": "sinusrhythmus normales ekg"
+    },
+    {
+      "id": 172,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 62,
+      "sex": "M",
+      "hr": 80,
+      "report": "sinusrytm sv\u00c5rbest\u00c4mmbar el-axel l\u00c5ga qrs amplituder i extremitetsavledningarna h\u00d6gersidigt sk\u00c4nkelblock"
+    },
+    {
+      "id": 338,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 69,
+      "sex": "F",
+      "hr": 75,
+      "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 349,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 83,
+      "sex": "M",
+      "hr": 72,
+      "report": "premature ventricular contraction(s). sinus rhythm. non-specific intraventricular block. left ventricular hypertrophy. st segments are depressed in ii, iii, avf, v5,6. t waves are flat or slightly inverted in limb leads and v5,6. this may be due to lv str"
+    },
+    {
+      "id": 351,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 300,
+      "sex": "F",
+      "hr": 159,
+      "report": "atrial fibrillation with rapid ventricular response. non-specific st-t wave changes."
+    },
+    {
+      "id": 353,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 44,
+      "sex": "F",
+      "hr": 97,
+      "report": "sinusrhythmus normales ekg"
+    },
+    {
+      "id": 422,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 78,
+      "sex": "F",
+      "hr": 81,
+      "report": "sinus rhythm. r-s transition zone in v leads displaced to the right. incomplete right bundle branch block. otherwise normal ecg."
+    },
+    {
+      "id": 425,
+      "findings": [
+        "inferior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 75,
+      "sex": "M",
+      "hr": 90,
+      "report": "sinus rhythm. premature ventricular contraction(s). possible left atrial enlargement. r-s transition zone in v leads displaced to the right. q waves in ii, iii, avf consistent with old inferior  myocardial infarction. st segments are depressed in i, avl,"
+    },
+    {
+      "id": 449,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 63,
+      "sex": "F",
+      "hr": 173,
+      "report": "supraventrikul\u00c4r(a) extrasystoli(er) supraventrikul\u00c4r(a) escape beat(s) interpolerade supraventrikul\u00c4r(a) extrasystoli(er) supraventrikul\u00c4r tachykardi v\u00c4nster el-axel st-t s\u00c4nkning, s\u00c5som vid    anterior ischemi eller v\u00c4nster belastning    lateral ischemi"
+    },
+    {
+      "id": 532,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 73,
+      "sex": "F",
+      "hr": 79,
+      "report": "sinusrytm extrem v\u00c4nster el-axel avvikande qrs(t) f\u00d6rlopp    inferior infarkt     m\u00d6jligen f\u00c4rsk st s\u00c4nkning, m\u00d6jligen orsakad av    lateral subendokardiell myokardaffektion"
+    },
+    {
+      "id": 536,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 68,
+      "sex": "M",
+      "hr": 65,
+      "report": "sinusrytm extrem v\u00c4nster el-axel, s\u00c5som vid v\u00c4nster fr\u00c4mre hemiblock liten q-v\u00c5g i v2/v3 inger misstanke p\u00c5 gammal anteroseptal myokardskada. st-t f\u00d6r\u00c4ndring lateralt s\u00c5som vid ischemi eller v\u00c4nster kammarbelastning."
+    },
+    {
+      "id": 545,
+      "findings": [
+        "ischemia",
+        "lbbb",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 71,
+      "sex": "M",
+      "hr": 68,
+      "report": "sinusrytm misst\u00c4nkt hypertrofi av v\u00c4nster f\u00d6rmak ospecifikt sk\u00c4nkelblock v\u00c4nster kammarhypertrofi avvikande qrs(t) f\u00d6rlopp    inferior infarkt     \u00c5lder ej best\u00c4mmbar"
+    },
+    {
+      "id": 622,
+      "findings": [
+        "anterior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 60,
+      "sex": "M",
+      "hr": 102,
+      "report": "sinus tachycardia. qs complexes in v2,3 consistent with old anteroseptal    myocardial infarction. st segments are depressed in i, ii, v5,6. t waves are flat in i, avl. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 685,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 85,
+      "sex": "M",
+      "hr": 78,
+      "report": "sinus rhythm. prolonged pr interval. left bundle branch block."
+    },
+    {
+      "id": 738,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 63,
+      "sex": "M",
+      "hr": 128,
+      "report": "premature ventricular contractions, bigeminy. sinus tachycardia. non-specific st-t wave changes."
+    },
+    {
+      "id": 767,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 78,
+      "sex": "F",
+      "hr": 58,
+      "report": "sinus rhythm. left atrial enlargement. voltages are high in chest leads suggesting lvh. st segments are depressed and t waves inverted in i,    ii, avl, v2-6. this may be due to lv strain or ischaemia. Edit: INJAS, LVH 100, ISC, Sokolow 4,2(LVH 100, ISC_)"
+    },
+    {
+      "id": 770,
+      "findings": [
+        "normal_sinus",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 60,
+      "sex": "F",
+      "hr": 74,
+      "report": "sinusrhythmus linkstyp unvollst\u00c4ndiger rechtsschenkelblock sonst normales ekg"
+    },
+    {
+      "id": 822,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 76,
+      "sex": "M",
+      "hr": 94,
+      "report": "trace only requested."
+    },
+    {
+      "id": 842,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 83,
+      "sex": "M",
+      "hr": 69,
+      "report": "sinus rhythm. non specific intraventricular block. left ventricular hypertrophy. anterolateral st-t wave changes suggestive of ischaemia or marked left ventricular strain."
+    },
+    {
+      "id": 858,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 66,
+      "sex": "M",
+      "hr": 149,
+      "report": "premature ventricular contraction(s). atrial flutter with 2:1 av block. left anterior fascicular block. right bundle branch block. bifascicular block."
+    },
+    {
+      "id": 878,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 73,
+      "sex": "M",
+      "hr": 74,
+      "report": "sinus rhythm. normal ecg. Edit: NORM 100, (NORM 100)"
+    },
+    {
+      "id": 883,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 70,
+      "sex": "M",
+      "hr": 62,
+      "report": "sinus rhythm. incomplete left bundle branch block."
+    },
+    {
+      "id": 915,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 82,
+      "sex": "M",
+      "hr": 78,
+      "report": "premature ventricular contraction(s). sinus rhythm. non-specific intraventricular delay. q waves in ii, iii, avf consistent with old inferior    myocardial infarction. st segments are depressed in i, avl, v5,6. t waves are inverted in i, avl and low in v4"
+    },
+    {
+      "id": 959,
+      "findings": [
+        "high_grade_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 88,
+      "sex": "F",
+      "hr": 40,
+      "report": "sinus rhythm, 98/min. with complete heart block and ventricular escape rate of 40/min. incomplete right bundle branch block. in view of syncope, permanent pacing should be considered."
+    },
+    {
+      "id": 1033,
+      "findings": [
+        "first_degree_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 84,
+      "sex": "F",
+      "hr": 127,
+      "report": "regular supraventricular tachycardia. p waves are not definitely identified. premature ventricular contraction(s). st segments are depressed in ii, v5,6. t waves are inverted in i, ii, v5,6. non-specific but consistent with myocardial ischaemia. suggest e"
+    },
+    {
+      "id": 1063,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 69,
+      "sex": "M",
+      "hr": 88,
+      "report": "sinus rhythm. st segments are markedly elevated in ii, iii, avf,  v1-5. recent inferior and anterior myocardial infarction is likely."
+    },
+    {
+      "id": 1157,
+      "findings": [
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 81,
+      "sex": "M",
+      "hr": 95,
+      "report": "premature ventricular contraction(s). sinus rhythm. right axis deviation. low limb lead voltage. possible left posterior fascicular block. right bundle branch block. non-specific t wave inversion in ii, iii, avf. possible old inferior myocardial infarctio"
+    },
+    {
+      "id": 1173,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 76,
+      "sex": "M",
+      "hr": 165,
+      "report": "a rapid, regular supraventricular tachycardia is  present. appearances in inferior leads suggest that this is  atrial flutter. compared with tracings of 9 & 11:9:91, rhythm has  changed. st segment depression in inferolateral leads persists."
+    },
+    {
+      "id": 1187,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 69,
+      "sex": "M",
+      "hr": 93,
+      "report": "sinus rhythm. prolonged pr interval. minor non-specific st segment depression in v5,6."
+    },
+    {
+      "id": 1222,
+      "findings": [
+        "high_grade_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 71,
+      "sex": "M",
+      "hr": 55,
+      "report": "there is second degree av block of wenckebach type. otherwise no definite pathology."
+    },
+    {
+      "id": 1227,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 40,
+      "sex": "M",
+      "hr": 90,
+      "report": "sinus rhythm. q waves and t wave inversion in ii, iii, avf    consistent with old inferior myocardial infarction."
+    },
+    {
+      "id": 1293,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 27,
+      "sex": "F",
+      "hr": 96,
+      "report": "sinus arrhythmie sonst normales ekg"
+    },
+    {
+      "id": 1325,
+      "findings": [
+        "anterior_mi",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 89,
+      "sex": "F",
+      "hr": 86,
+      "report": "premature ventricular contraction(s). premature atrial contraction(s). sinus rhythm. qs complexes in v2 and tiny r waves in v3 suggesting old anteroseptal myocardial infarction. st segments are slightly depressed in v4,5,6. t waves are low in i and slight"
+    },
+    {
+      "id": 1328,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 57,
+      "sex": "F",
+      "hr": 96,
+      "report": "sinus rhythm. left atrial enlargement. borderline left axis deviation. right bundle branch block."
+    },
+    {
+      "id": 1439,
+      "findings": [
+        "anterior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 66,
+      "sex": "M",
+      "hr": 92,
+      "report": "ventrikul\u00c4r(a) extrasystoli(er) f\u00d6rmaksflimmer/-fladder st-t s\u00c4nkning, s\u00c5som vid    anterolateral ischemi eller v\u00c4nster belastning    inferolateral ischemi eller v\u00c4nster belastning"
+    },
+    {
+      "id": 1550,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 84,
+      "sex": "F",
+      "hr": 80,
+      "report": "sinus rhythm. possible old inferior myocardial infarction. st segments are depressed in i, ii, avl, v4,5,6. t waves are inverted in i, avl and flat in ii, v2-6. findings are likely to be due to ischaemic heart    disease. the unusual progression of r wave"
+    },
+    {
+      "id": 1585,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 47,
+      "sex": "F",
+      "hr": 87,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 1608,
+      "findings": [
+        "anterior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 81,
+      "sex": "F",
+      "hr": 88,
+      "report": "sinus rhythm. probable old anteroseptal infarct. st & t abnormality, consider    anterolateral ischemia or left ventricular strain.    inferolateral ischemia or left ventricular strain."
+    },
+    {
+      "id": 1635,
+      "findings": [
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 54,
+      "sex": "F",
+      "hr": 103,
+      "report": "sinus tachycardia rightward axis right bundle branch block. there are deep but rather narrow q waves in ii, iii,  avf. old inferior myocardial infarction is likely but  appearances could be due to septal hypertrophy."
+    },
+    {
+      "id": 1687,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 82,
+      "sex": "F",
+      "hr": 93,
+      "report": "sinus rhythm. r-s transition zone in v leads displaced to the left. voltages are high in limb leads suggesting lvh. st segments are depressed in i, avl, v6. t waves are inverted in i, ii, avl, v2-6. this may be due to lv strain or ischaemia. prolonged qt, Edit: INJAS, INJAL, Sokolow 3,1 aber sehr hohe Amplituden in Standardableitungen(INJAS, INJAL, LVH 100)"
+    },
+    {
+      "id": 1719,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 89,
+      "sex": "F",
+      "hr": 92,
+      "report": "sinusrhythmus a-v block i llt st-senkung in (i,ii,avl) v4-v6  t-veraenderungen in v2-v4 biphas.  pathologisches ekg"
+    },
+    {
+      "id": 1765,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 55,
+      "sex": "F",
+      "hr": 63,
+      "report": "trace only requested."
+    },
+    {
+      "id": 1773,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 65,
+      "sex": "M",
+      "hr": 65,
+      "report": "vorhofflattern mit wechselnder \u00dcberleitung llt t zeitweise spitz in v2-v4"
+    },
+    {
+      "id": 1986,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 82,
+      "sex": "F",
+      "hr": 120,
+      "report": "sinus tachycardia. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 2047,
+      "findings": [
+        "high_grade_av_block",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 300,
+      "sex": "M",
+      "hr": 60,
+      "report": "sinus rhythm. r-s transition zone in v leads displaced to the right. left ventricular hypertrophy. q waves, st segment elevation and terminal t wave  inversion in ii, iii, avf. st segments are depressed in i, avl, v2-6. consistent with inferior myocardial"
+    },
+    {
+      "id": 2081,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 55,
+      "sex": "M",
+      "hr": 77,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 2183,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 81,
+      "sex": "F",
+      "hr": 72,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 2206,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 83,
+      "sex": "M",
+      "hr": 79,
+      "report": "sinus rhythm. prolonged pr interval. qs complexes in v2 consistent with old anteroseptal  myocardial infarction. st segments are depressed in v3-6. t waves are low or flat in limb leads and v4,5,6. findings are likely to be due to ischaemic heart    disea"
+    },
+    {
+      "id": 2222,
+      "findings": [
+        "anterior_mi",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 88,
+      "sex": "M",
+      "hr": 67,
+      "report": "sinus rhythm. left axis deviation. left anterior fascicular block. left ventricular hypertrophy. st segments are depressed in i, v5,6. q waves in v2 suggesting anteroseptal myocardial  infarction of uncertain age. in view of st segment elevation in v2,3 r"
+    },
+    {
+      "id": 2349,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 24,
+      "sex": "F",
+      "hr": 82,
+      "report": "sinusrhythmus lagetyp normal r-s #bergang in v ableitungen nach rechts verschoben unvollst\u00c4ndiger rechtsschenkelblock sonst normales ekg"
+    },
+    {
+      "id": 2430,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 77,
+      "sex": "M",
+      "hr": 74,
+      "report": "bradykardes vorhofflattern seitenlagetyp path. ekg"
+    },
+    {
+      "id": 2510,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 76,
+      "sex": "M",
+      "hr": 87,
+      "report": "sinus rhythm. left atrial enlargement. left ventricular hypertrophy. st & t abnormality, consider    anterolateral ischemia or left ventricular strain. possible old inferior infarct. Edit: IMI 50, LVH 100, ISC_, Sokolow 4,2(IMI 50, LVH 100, ISC_)"
+    },
+    {
+      "id": 2559,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 54,
+      "sex": "F",
+      "hr": 60,
+      "report": "sinusrhythmus normales ekg"
+    },
+    {
+      "id": 2588,
+      "findings": [
+        "first_degree_av_block",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 78,
+      "sex": "M",
+      "hr": 80,
+      "report": "sinusrhythmus av-block 1.grades lagetyp normal linkshypertrophie st-hebung in v1-2-3 st-senkung in v5-6 t hoch in v2-3 t neg in v5-6 verz\u00d6gerte r-progression \u00dcber vorderwand"
+    },
+    {
+      "id": 2595,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 56,
+      "sex": "F",
+      "hr": 64,
+      "report": "sinusrhythmus lagetyp normal normales ekg"
+    },
+    {
+      "id": 2606,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 74,
+      "sex": "M",
+      "hr": 51,
+      "report": "sinusrytm a-v block i p f\u00d6rl\u00c4ngd v\u00c4nster el-axel"
+    },
+    {
+      "id": 2648,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 52,
+      "sex": "M",
+      "hr": 80,
+      "report": "sinusrhythmus a-v block i lagetyp normal"
+    },
+    {
+      "id": 2739,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 89,
+      "sex": "M",
+      "hr": 147,
+      "report": "vorhofflattern mit 2 : 1 ueberleitung                   ueberdrehter linkstyp path. repolarisation: st- hebung avr, v1                                      st- senkung i, ii, avf, v6                              t- veraenderungen hoch in v1, v2,"
+    },
+    {
+      "id": 2783,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 40,
+      "sex": "F",
+      "hr": 70,
+      "report": "sinusrhythmus lagetyp normal normales ekg"
+    },
+    {
+      "id": 2795,
+      "findings": [
+        "ischemia",
+        "lbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 62,
+      "sex": "M",
+      "hr": 149,
+      "report": "llt vorhofflattern 2:1   dd: supraventr. tachyarrhythmie vollst\u00c4ndiger linksschenkelblock schlechte r-progression in v1-3 st-hebung in v1-3 st-senkung inv5,6 neg. t lateral spitze pathologisches ekg"
+    },
+    {
+      "id": 2817,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 77,
+      "sex": "F",
+      "hr": 47,
+      "report": "sinus bradycardia. st segments are depressed in i, avl, v5,6. t waves are low or flat in limb leads and inverted in    v4,5,6. this may be due to lv strain or ischaemia. the cause of the bradycardia is not evident."
+    },
+    {
+      "id": 2823,
+      "findings": [
+        "ischemia",
+        "lbbb",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 62,
+      "sex": "M",
+      "hr": 122,
+      "report": "llt supraventr. tachyarrhythmie vorhofflattern 2:1 - 3:1 vollst\u00c4ndiger linksschenkelblock pathologisches ekg"
+    },
+    {
+      "id": 2889,
+      "findings": [
+        "anterior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 83,
+      "sex": "M",
+      "hr": 116,
+      "report": "ventrikul\u00c4re extrasystole(n) bigeminie sinusrhythmus ueberdrehter rechtstyp unspezifische intraventrikul\u00c4re leitungsst\u00d6rung part. rsb subakuter vorderwandinfarkt"
+    },
+    {
+      "id": 2940,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 74,
+      "sex": "M",
+      "hr": 64,
+      "report": "sinusrhythmus linkstyp linksschenkelblock"
+    },
+    {
+      "id": 3210,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 61,
+      "sex": "M",
+      "hr": 81,
+      "report": "trace only requested."
+    },
+    {
+      "id": 3211,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 71,
+      "sex": "F",
+      "hr": 81,
+      "report": "sinus rhythm. borderline left axis deviation. r-s transition zone in v leads displaced to the right. st segments are slightly depressed in i, avl. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 3249,
+      "findings": [
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 67,
+      "sex": "M",
+      "hr": 71,
+      "report": "trace only requested."
+    },
+    {
+      "id": 3291,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 79,
+      "sex": "M",
+      "hr": 58,
+      "report": "sinusrhythmus lagetyp normal unspezifische intraventrikul\u00c4re leitungsst\u00d6rung qrs(t) abnormal    inferiorer myokardschaden m\u00d6glich st & t abnormal, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 3304,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 63,
+      "sex": "M",
+      "hr": 69,
+      "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 3306,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 75,
+      "sex": "F",
+      "hr": 142,
+      "report": "rhythm is atrial flutter with 2:1 av block and rapid ventricular response. non-specific st-t wave changes."
+    },
+    {
+      "id": 3457,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 76,
+      "sex": "M",
+      "hr": 63,
+      "report": "sinus rhythm. premature ventricular contraction(s). left ventricular hypertrophy. st segments are depressed in i, ii, iii, avf, v2-6. t waves are generally low. this may be due to lv strain or ischaemia and digitalis effect."
+    },
+    {
+      "id": 3473,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 66,
+      "sex": "F",
+      "hr": 93,
+      "report": "sinusrhythmus ueberdrehter linkstyp keine r- progr. v1 - v3 schenkelblock vollstaendig links st- hebung v1 - v3 t- veraenderungen neg v4 - v6 ekg pathologisch"
+    },
+    {
+      "id": 3479,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 300,
+      "sex": "F",
+      "hr": 120,
+      "report": "ventrikul\u00c4re extrasystole(n),  sinusrhythmus ueberdrehter linkstyp linksschenkelblock av- block i. grades st- hebung v1 - v3 t- veraenderungen neg i, ii, avl ekg pathologisch"
+    },
+    {
+      "id": 3505,
+      "findings": [
+        "high_grade_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 56,
+      "sex": "F",
+      "hr": 151,
+      "report": "rapid regular supraventricular tachycardia. this is probably atrial flutter with 2:1 av block. non-specific st-t wave changes."
+    },
+    {
+      "id": 3539,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 84,
+      "sex": "F",
+      "hr": 82,
+      "report": "sinus rhythm. ventricular premature beat. left ventricular hypertrophy. diffuse t abnormality consistent with lv strain. also consider ischaemia."
+    },
+    {
+      "id": 3548,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 68,
+      "sex": "M",
+      "hr": 76,
+      "report": "normokardes vorhofflimmern lagetyp normal st-senkung in v5-6 dd: linkshypertrophie mit strain"
+    },
+    {
+      "id": 3557,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 43,
+      "sex": "M",
+      "hr": 61,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal unvollst\u00c4ndiger rechtsschenkelblock"
+    },
+    {
+      "id": 3575,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 73,
+      "sex": "F",
+      "hr": 61,
+      "report": "vorhofflimmern/-flattern lagetyp normal st & t abnormal, wahrscheinlich    anteriore isch\u00c4mie oder linksbelastung    laterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 3584,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 60,
+      "sex": "M",
+      "hr": 58,
+      "report": "sinusrhythmus p-verbreiterung lagetyp normal unspezifische intraventrikul\u00c4re leitungsst\u00d6rung qrs(t) abnormal    anteroseptaler myokardschaden nicht auszuschliessen st & t abnormal, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung    inferolat"
+    },
+    {
+      "id": 3601,
+      "findings": [
+        "normal_sinus",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 67,
+      "sex": "M",
+      "hr": 70,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal r-s #bergang in v ableitungen nach rechts verschoben"
+    },
+    {
+      "id": 3636,
+      "findings": [
+        "first_degree_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 75,
+      "sex": "M",
+      "hr": 71,
+      "report": "ventrikul\u00c4re extrasystole(n) sinusrhythmus a-v block i lagetyp normal linksschenkelblock"
+    },
+    {
+      "id": 3639,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 37,
+      "sex": "F",
+      "hr": 74,
+      "report": "respiratorische sinusarrhythmie mlt/slt t flach in iii, neg in v1 normales ekg"
+    },
+    {
+      "id": 3777,
+      "findings": [
+        "anterior_mi",
+        "lvh",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 63,
+      "sex": "M",
+      "hr": 66,
+      "report": "sinus rhythm. right bundle branch block. non-specific st-t wave changes."
+    },
+    {
+      "id": 3821,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 66,
+      "sex": "M",
+      "hr": 104,
+      "report": "regelbunden rytm, inga p-v\u00c5g funna m\u00c5ttliga amplitudkrit. f\u00d6r v\u00c4nster kammarkhypertrofi avvikande qrs(t) f\u00d6rlopp    anterior infarkt     m\u00d6jligen f\u00c4rsk    h\u00d6g lateral infarkt b\u00d6r \u00d6verv\u00c4gas"
+    },
+    {
+      "id": 3828,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 46,
+      "sex": "F",
+      "hr": 68,
+      "report": "trace only requested."
+    },
+    {
+      "id": 3857,
+      "findings": [
+        "normal_sinus",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 36,
+      "sex": "F",
+      "hr": 74,
+      "report": "sinusrhythmus unvollst\u00c4ndiger rechtsschenkelblock sonst normales ekg"
+    },
+    {
+      "id": 3868,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 75,
+      "sex": "M",
+      "hr": 77,
+      "report": "slag med avvikande impulsutbredning supraventrikul\u00c4r(a) extrasystoli(er) sinusrytm avvikande qrs(t) f\u00d6rlopp    anteroseptal infarkt     m\u00d6jligen f\u00c4rsk    h\u00d6g lateral infarkt b\u00d6r \u00d6verv\u00c4gas st & t abnormal, \u00d6verv\u00c4g f\u00c4rsk    anterior peri- eller myokardskada"
+    },
+    {
+      "id": 3976,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 78,
+      "sex": "M",
+      "hr": 66,
+      "report": "sinus rhythm. left axis deviation. q waves in ii, iii, avf consistent with old inferior    myocardial infarction. st segments are depressed in i, avl. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 4112,
+      "findings": [
+        "ischemia",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 79,
+      "sex": "M",
+      "hr": 94,
+      "report": "premature atrial contraction(s). sinus rhythm. low limb lead voltage. incomplete right bundle branch block. st segments are depressed in ii, iii, avf. t waves are inverted in v2,3,4 and flat in limb leads    and v5,6. compared with tracing of 25:4:92, it"
+    },
+    {
+      "id": 4117,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 39,
+      "sex": "M",
+      "hr": 139,
+      "report": "slt tachykardes vorhofflimmern sves hohes t in v2-4 pathologisches ekg"
+    },
+    {
+      "id": 4148,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 54,
+      "sex": "F",
+      "hr": 70,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal linksschenkelblock"
+    },
+    {
+      "id": 4168,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 72,
+      "sex": "F",
+      "hr": 66,
+      "report": "sinusrhythmus linkstyp sonst normales ekg"
+    },
+    {
+      "id": 4269,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 67,
+      "sex": "F",
+      "hr": 92,
+      "report": "sinusrhythmus lagetyp normal qrs(t) abnormal    anteroseptaler infarkt     alter unbest."
+    },
+    {
+      "id": 4331,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 70,
+      "sex": "M",
+      "hr": 82,
+      "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 4408,
+      "findings": [
+        "sinus_tachycardia"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 77,
+      "sex": "M",
+      "hr": 126,
+      "report": "frequent premature atrial contraction(s). sinus tachycardia. otherwise no definite pathology."
+    },
+    {
+      "id": 4487,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 35,
+      "sex": "F",
+      "hr": 97,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 4525,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 84,
+      "sex": "F",
+      "hr": 96,
+      "report": "premature ventricular contraction(s). atrial fibrillation. st segments are depressed and t waves inverted in i,    ii, avl, v4,5,6. this may be due to lv strain or ischaemia and digitalis effect."
+    },
+    {
+      "id": 4550,
+      "findings": [
+        "normal_sinus",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 37,
+      "sex": "M",
+      "hr": 67,
+      "report": "sinusrhythmus lagetyp normal unvollst\u00c4ndiger rechtsschenkelblock sonst normales ekg"
+    },
+    {
+      "id": 4630,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 84,
+      "sex": "M",
+      "hr": 70,
+      "report": "sinusrhythmus lagetyp normal r-s #bergang in v ableitungen nach rechts verschoben unspezifische abnormale st-senkung unspezifisches abnormales t"
+    },
+    {
+      "id": 4665,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 80,
+      "sex": "M",
+      "hr": 55,
+      "report": "sinusrhythmus a-v block i linkstyp unspezifisches abnormales t"
+    },
+    {
+      "id": 4700,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 69,
+      "sex": "F",
+      "hr": 145,
+      "report": "atrial fibrillation with rapid ventricular response. minor non-specific st-t wave changes."
+    },
+    {
+      "id": 4741,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 59,
+      "sex": "F",
+      "hr": 64,
+      "report": "sinus rhythm st & t abnormality in anterolateral leads including slight st elevation in v5 & 6. possible causes include acute ischaemia. progress trace advised to exclude acute antero-lateral infarction."
+    },
+    {
+      "id": 4761,
+      "findings": [
+        "atrial_fibrillation",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 61,
+      "sex": "F",
+      "hr": 103,
+      "report": "tachykardes vorhofflimmern lagetyp normal ves st-senkung in avf,ii,v5-6 t neg in iii"
+    },
+    {
+      "id": 4764,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 77,
+      "sex": "F",
+      "hr": 67,
+      "report": "sinusrhythmus lagetyp normal normales ekg"
+    },
+    {
+      "id": 4827,
+      "findings": [
+        "high_grade_av_block",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 80,
+      "sex": "M",
+      "hr": 70,
+      "report": "kammer-rhythmus lagetyp normal av-block iii. grades intraventr. leitungsst\u00d6rung in avf sicher subakuter inferiorer-posteriorer infarkt path. ekg"
+    },
+    {
+      "id": 4841,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 84,
+      "sex": "M",
+      "hr": 66,
+      "report": "sinusrhythmus lagetyp normal chronisch inferiorer infarkt m\u00d6glich sichere lvh nicht signifikante q in ii,iii,avf path. ekg"
+    },
+    {
+      "id": 4974,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 80,
+      "sex": "F",
+      "hr": 55,
+      "report": "sinusrhythmus a-v block i lagetyp normal m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie qrs(t) abnorm    anteroseptaler infarkt     alter unbest. st & t abnorm, wahrscheinlich    inferiore isch\u00c4mie oder linksbelastung t abnorm in anterioren ableitungen"
+    },
+    {
+      "id": 5023,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 59,
+      "sex": "F",
+      "hr": 115,
+      "report": "tachykardes vorhofflimmern lagetyp normal m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4ti"
+    },
+    {
+      "id": 5115,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 34,
+      "sex": "F",
+      "hr": 65,
+      "report": "sinusbradykardie lagetyp normal qrs(t) abnormal    hochlateraler infarkt m\u00d6glich"
+    },
+    {
+      "id": 5252,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 84,
+      "sex": "M",
+      "hr": 147,
+      "report": "regelm\u00c4ssiger rhythmus, keine p-welle erkannt lagetyp normal st & t abnormal, wahrscheinlich    anteriore isch\u00c4mie oder linksbelastung    laterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 5390,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 85,
+      "sex": "M",
+      "hr": 111,
+      "report": "tachykardes vorhofflimmern lagetyp normal vorhofs-es neg t in ii,iiiavf pathologisches ekg"
+    },
+    {
+      "id": 5464,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 67,
+      "sex": "F",
+      "hr": 92,
+      "report": "sinusrhythmus lagetyp normal t abnorm in anterioren ableitungen    hochlateralen ableitungen 4.46                          unbest\u00c4tigter bericht Edit: ASMI 100, ALMI 50, atypische Konstellation aus angehobenen ST-Strecken voll erhaltenen R und fehlenden Q in I und V2-5(ASMI 100, ALMI 100)"
+    },
+    {
+      "id": 5495,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 84,
+      "sex": "M",
+      "hr": 146,
+      "report": "regelm\u00c4ssiger rhythmus, keine p-welle erkannt ueberdrehter linkstyp linksanteriorer hemiblock rechtsschenkelblock bifaszikul\u00c4rer block qrs(t) abnormal    anteroseptaler infarkt     alter unbest."
+    },
+    {
+      "id": 5504,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 60,
+      "sex": "F",
+      "hr": 71,
+      "report": "sinusrytm misst\u00c4nkt hypertrofi av v\u00c4nster f\u00d6rmak v\u00c4nster el-axel v\u00c4nstersidigt sk\u00c4nkelblock"
+    },
+    {
+      "id": 5781,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 18,
+      "sex": "F",
+      "hr": 63,
+      "report": "sinusrhythmus lagetyp normal normales ekg"
+    },
+    {
+      "id": 5806,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 83,
+      "sex": "F",
+      "hr": 90,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal qrs(t) abnorm    anteroseptaler infarkt m\u00d6glich 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 5871,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 75,
+      "sex": "M",
+      "hr": 67,
+      "report": "supraventrikul\u00c4r(a) extrasystoli(er) sinusrytm extrem v\u00c4nster el-axel v\u00c4nstersidigt sk\u00c4nkelblock"
+    },
+    {
+      "id": 5872,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 82,
+      "sex": "M",
+      "hr": 62,
+      "report": "sinus rhythm. left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 5920,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 89,
+      "sex": "F",
+      "hr": 79,
+      "report": "supraventrikul\u00c4r(a) extrasystoli(er) supraventrikul\u00c4r(a) escape beat(s) interpolerade supraventrikul\u00c4r(a) extrasystoli(er) sinusrytm a-v block i extrem v\u00c4nster el-axel v\u00c4nstersidigt sk\u00c4nkelblock"
+    },
+    {
+      "id": 6011,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 80,
+      "sex": "F",
+      "hr": 62,
+      "report": "sinus rhythm. compared with tracing of 6:4:92, t waves are now low or flat rather than inverted in v4,5,6. findings are likely to be due to ischaemic heart    disease."
+    },
+    {
+      "id": 6014,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 88,
+      "sex": "F",
+      "hr": 96,
+      "report": "sinus rhythm. left axis deviation. non-specific intraventricular block. non-specific st-t wave changes."
+    },
+    {
+      "id": 6048,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 76,
+      "sex": "F",
+      "hr": 138,
+      "report": "atrial fibrillation with rapid ventricular response. qs complexes in v2 and tiny r waves in v3 consistent    with old anteroseptal myocardial infarction. st segments are depressed in i, ii, avl, v4,5,6. t waves are low or flat in these leads. this may be"
+    },
+    {
+      "id": 6060,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 70,
+      "sex": "M",
+      "hr": 52,
+      "report": "sinus arrhythmia. non-specific intraventricular delay. left ventricular hypertrophy. st segments are slightly depressed in i, ii, v5,6. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 6088,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 81,
+      "sex": "M",
+      "hr": 50,
+      "report": "sinusrhythmus llt rechts periphere niederspannung av-block 1. grades diskrete st-senkung in v2-6,i flaches t in v1 pathologisches ekg"
+    },
+    {
+      "id": 6169,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 40,
+      "sex": "F",
+      "hr": 90,
+      "report": "sinus rhythm. prolonged pr interval. otherwise normal ecg."
+    },
+    {
+      "id": 6173,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 58,
+      "sex": "M",
+      "hr": 65,
+      "report": "sinus rhythm. left ventricular hypertrophy. st segments are depressed in i, ii, avl, v5,6. t waves are inverted in i, avl, v5,6 and flat in ii, v4 this may be due to lv strain or ischaemia. q wave and tiny r wave in v2, an old anteroseptal infarct cannot"
+    },
+    {
+      "id": 6179,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 77,
+      "sex": "M",
+      "hr": 120,
+      "report": "rhythm is atrial flutter with variable av block. non-specific t wave abnormality."
+    },
+    {
+      "id": 6205,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 81,
+      "sex": "M",
+      "hr": 141,
+      "report": "av-tachykardie lagetyp normal periphere niederspannung subakuter inferiorer infarkt m\u00d6glich"
+    },
+    {
+      "id": 6290,
+      "findings": [
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 300,
+      "sex": "M",
+      "hr": 110,
+      "report": "tachykardes vorhofflimmern linkstyp qrs(t) abnormal    anteroseptaler myokardschaden m\u00d6glich st & t abnormal, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 6332,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 80,
+      "sex": "M",
+      "hr": 87,
+      "report": "sinus rhythm. left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 6337,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 57,
+      "sex": "M",
+      "hr": 64,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal qrs(t) abnormal    anteriorer infarkt m\u00d6glich    hochlateraler infarkt m\u00d6glich"
+    },
+    {
+      "id": 6420,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 72,
+      "sex": "F",
+      "hr": 79,
+      "report": "sinusrhythmus a-v block i mlt intraventrikul\u00c4re leitungsst\u00d6rung in i,ii,iii,avr,avf"
+    },
+    {
+      "id": 6543,
+      "findings": [
+        "first_degree_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 81,
+      "sex": "M",
+      "hr": 89,
+      "report": "premature ventricular contraction(s). sinus rhythm. prolonged pr interval. left axis deviation. left anterior fascicular block. right bundle branch block. patient has trifascicular block and may be at  increased risk of developing complete heart block. po"
+    },
+    {
+      "id": 6609,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 86,
+      "sex": "F",
+      "hr": 85,
+      "report": "sinus rhythm. prolonged pr interval. qs complexes in v2,3,4 consistent with old    anterior myocardial infarction."
+    },
+    {
+      "id": 6692,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 79,
+      "sex": "F",
+      "hr": 80,
+      "report": "atrial fibrillation. qs complexes in v2,3 consistent with old anteroseptal    myocardial infarction. t waves are low or flat in limb leads and v5,6. myocardial ischaemia is likely."
+    },
+    {
+      "id": 6738,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 82,
+      "sex": "F",
+      "hr": 71,
+      "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 6767,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 53,
+      "sex": "M",
+      "hr": 131,
+      "report": "supraventricular tachycardia possible old inferior infarction. minor non-specific st-t changes (lead avl)."
+    },
+    {
+      "id": 6784,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 85,
+      "sex": "M",
+      "hr": 73,
+      "report": "sinus rhythm. prolonged pr interval. left axis deviation, left anterior fascicular block antero-septal infarct of indeterminate age, probably recent."
+    },
+    {
+      "id": 6859,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 85,
+      "sex": "M",
+      "hr": 144,
+      "report": "sinusrhythmus lagetyp normal rechtsschenkelblock"
+    },
+    {
+      "id": 7035,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 87,
+      "sex": "F",
+      "hr": 77,
+      "report": "atrial fibrillation. left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 7079,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 58,
+      "sex": "F",
+      "hr": 98,
+      "report": "sinusrhythmus a-v block i lagetyp normal"
+    },
+    {
+      "id": 7090,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 80,
+      "sex": "F",
+      "hr": 73,
+      "report": "sinus rhythm. borderline left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 7092,
+      "findings": [
+        "normal_sinus",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 45,
+      "sex": "M",
+      "hr": 56,
+      "report": "premature atrial contraction(s). sinus rhythm. incomplete right bundle branch block. otherwise normal ecg. Edit: NORM 80, IRBBB, (NORM 100, IRBBB)"
+    },
+    {
+      "id": 7159,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 58,
+      "sex": "M",
+      "hr": 140,
+      "report": "supraventrikul\u00c4re tachykardie bei vorhofflattern 180 ! ueberdrehter linkstyp unspezifischer intraventrikul\u00c4rer block qrs(t) abnorm    inferiorere ischaemie    2:1  \u00dcberleitung"
+    },
+    {
+      "id": 7221,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 300,
+      "sex": "M",
+      "hr": 80,
+      "report": "vorhofflimmern/-flattern lagetyp normal periphere niederspannung t abnorm in inferioren ableitungen 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 7243,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 65,
+      "sex": "F",
+      "hr": 66,
+      "report": "sinusrhythmus lagetyp normal m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie unspezifische abnorme st-senkung unspezifisches abnormes t 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 7412,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 58,
+      "sex": "M",
+      "hr": 128,
+      "report": "sinustachykardie linkstyp unspezifischer intraventrikul\u00c4rer block qrs(t) abnorm    inferiorer infarkt     alter unbest."
+    },
+    {
+      "id": 7489,
+      "findings": [
+        "atrial_fibrillation",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 74,
+      "sex": "M",
+      "hr": 141,
+      "report": "ventrikul\u00c4re extrasystole(n) tachykardes vorhofflimmern linkstyp qrs(t) abnorm    inferiorer infarkt     m\u00d6gl. akut st & t abnorm, m\u00d6glicherweise neuer    hochlateraler myokard- oder perikardschaden 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 7512,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 59,
+      "sex": "M",
+      "hr": 127,
+      "report": "vorhofflattern linkstyp unspezifischer intraventrikul\u00c4rer block qrs(t) abnorm cordichin         1-1-1 novodigal 0,2     1-0-0 cor-tensobon      1-0-1  lasix             1-1-0"
+    },
+    {
+      "id": 7567,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 59,
+      "sex": "M",
+      "hr": 121,
+      "report": "vorhofflattern unter   cordichin          2-1-1         usw wie vor     und doxicyclin (basaler diuretikaresistenter                     erguss re mit pneumonieverdacht                     bei deutlich angestiegener bsg )"
+    },
+    {
+      "id": 7688,
+      "findings": [
+        "high_grade_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 86,
+      "sex": "F",
+      "hr": 41,
+      "report": "atrial rate = 60/min. p waves are often inconspicuous. sinus rhythm with dropped beats due to second degree av block of wenckebach type. compared with tracing of 24:1,92, it is otherwise  generally similar with st-t wave changes."
+    },
+    {
+      "id": 7793,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 66,
+      "sex": "M",
+      "hr": 66,
+      "report": "sinus rhythm. normal ecg. Edit: NORM 100, (NORM 100)"
+    },
+    {
+      "id": 7796,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 77,
+      "sex": "M",
+      "hr": 170,
+      "report": "a rapid regular supraventricular tachycardia is present. low limb lead voltage. non-specific t wave inversion in inferior leads."
+    },
+    {
+      "id": 7811,
+      "findings": [
+        "first_degree_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 75,
+      "sex": "M",
+      "hr": 104,
+      "report": "ventrikul\u00c4re extrasystole(n) vorhofflimmern/-flattern rechtstyp rechtsschenkelblock 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 7822,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 4,
+      "age": 68,
+      "sex": "F",
+      "hr": 46,
+      "report": "sinusbradykardi v\u00c4nster el-axel ospecifikt inkomplett sk\u00c4nkelblock v\u00c4nster kammarhypertrofi avvikande qrs(t) f\u00d6rlopp    anterior infarkt     \u00c5lder ej best\u00c4mmbar    inferior infarkt     sannolikt \u00c4ldre"
+    },
+    {
+      "id": 7916,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 79,
+      "sex": "M",
+      "hr": 94,
+      "report": "sinusrhythmus lagetyp normal kammerhypertrophie lvh"
+    },
+    {
+      "id": 7953,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 76,
+      "sex": "F",
+      "hr": 89,
+      "report": "sinus rhythm. tiny r waves in v2,3. q waves in i, avl, v4,5,6. t waves are low or flat in i, avl, v5,6. consistent with anterior and lateral myocardial  infarction of uncertain age, probably old."
+    },
+    {
+      "id": 7966,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 83,
+      "sex": "F",
+      "hr": 91,
+      "report": "premature atrial contraction(s). sinus arrhythmia. probable old inferior myocardial infarction."
+    },
+    {
+      "id": 8019,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 79,
+      "sex": "F",
+      "hr": 188,
+      "report": "sinusrhythmus mlt linkskammmerhypertrophie wahrscheinlich schlechte r-progression in v1,2 st-hebung in v1,2 st-senkung in v3-6 neg. t in i,ii,iii,avf, v3-6 pathologisches ekg"
+    },
+    {
+      "id": 8048,
+      "findings": [
+        "anterior_mi",
+        "high_grade_av_block"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 58,
+      "sex": "M",
+      "hr": 112,
+      "report": "there is a marked bradycardia due to 3:1 av block. atrial rate = 111/min. biatrial enlargement. rightward axis. left posterior fascicular block. right bundle branch block. bifascicular block. patient should be considered for a pacemaker."
+    },
+    {
+      "id": 8073,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 81,
+      "sex": "M",
+      "hr": 100,
+      "report": "premature ventricular contraction(s). sinus rhythm. prolonged pr interval. non-specific intraventricular delay. tiny r waves in v2,3, old anteroseptal infarct cannot be excluded. st segments are depressed in ii, iii, avf, v5,6. t waves are flat in limb le"
+    },
+    {
+      "id": 8075,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 51,
+      "sex": "M",
+      "hr": 91,
+      "report": "sinus rhythm. st segments are elevated in ii, iii, avf. st segments are depressed in i, avl. t waves are flat in i and inverted in avl. appearances are consistent with early inferior myocardial infarction. suggest enzyme studies and repeat."
+    },
+    {
+      "id": 8082,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 80,
+      "sex": "M",
+      "hr": 67,
+      "report": "premature atrial contraction(s). sinus rhythm. prolonged pr interval. left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 8185,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 63,
+      "sex": "M",
+      "hr": 90,
+      "report": "sinusrhythmus linkstyp part. rsb"
+    },
+    {
+      "id": 8194,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 61,
+      "sex": "M",
+      "hr": 86,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal linkshypertrophie m\u00d6glich"
+    },
+    {
+      "id": 8210,
+      "findings": [
+        "high_grade_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 76,
+      "sex": "F",
+      "hr": 50,
+      "report": "av-knotenrhythmus lagetyp normal t abnorm in hochlateralen ableitungen qt-verl\u00c4ngerung 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 8215,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 71,
+      "sex": "F",
+      "hr": 81,
+      "report": "normokardes vorhofflimmern                              linkstyp"
+    },
+    {
+      "id": 8265,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 87,
+      "sex": "F",
+      "hr": 161,
+      "report": "regelm\u00c4ssiger rhythmus, keine p-welle erkannt lagetyp normal t abnormal in inferolateralen ableitungen"
+    },
+    {
+      "id": 8323,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 83,
+      "sex": "F",
+      "hr": 81,
+      "report": "sinus rhythm. left axis deviation. r-s transition zone in v leads displaced to the left. left anterior fascicular block. st segments are depressed and t waves inverted in i,    avl. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 8374,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 77,
+      "sex": "F",
+      "hr": 114,
+      "report": "atrial fibrillation with rapid ventricular response. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 8462,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 28,
+      "sex": "F",
+      "hr": 56,
+      "report": "sinus rhythm. prolonged pr interval (0.22 sec). p waves are inconspicuous. otherwise normal ecg."
+    },
+    {
+      "id": 8476,
+      "findings": [
+        "atrial_flutter",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 73,
+      "sex": "M",
+      "hr": 107,
+      "report": "rhythm is atrial tachycardia (rate = 205/min) with variable but generally 2:1 av block and rapid ventricular response. left axis deviation. low limb lead voltage. non-specific intraventricular delay. q waves in ii, iii, avf consistent with old inferior"
+    },
+    {
+      "id": 8581,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 300,
+      "sex": "F",
+      "hr": 41,
+      "report": "trace only requested."
+    },
+    {
+      "id": 8620,
+      "findings": [
+        "high_grade_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 300,
+      "sex": "F",
+      "hr": 55,
+      "report": "trace only requested."
+    },
+    {
+      "id": 8693,
+      "findings": [
+        "anterior_mi",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 52,
+      "sex": "M",
+      "hr": 67,
+      "report": "sinus rhythm. voltages are high in limb leads suggesting lvh. qs complexes in v2,3 consistent with old anteroseptal    myocardial infarction. st segments are depressed in i, avl. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 8704,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 76,
+      "sex": "M",
+      "hr": 58,
+      "report": "sinus rhythm. prolonged pr interval. voltages are high in chest leads suggesting lvh. st segments are depressed in i, ii, avl, v4,5,6. t waves are low in i, v5,6. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 8744,
+      "findings": [
+        "first_degree_av_block",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 87,
+      "sex": "F",
+      "hr": 78,
+      "report": "sinusrhythmus linkstyp linkshypertrophie av-block 1.grades path.repolarisation pathologisch"
+    },
+    {
+      "id": 8841,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 89,
+      "sex": "F",
+      "hr": 77,
+      "report": "sinusrhythmus ueberdrehter linkstyp unvollst\u00c4ndiger rechtsschenkelblock qrs(t) abnormal    inferiorer infarkt     wahrscheinlich alt st & t abnormal, wahrscheinlich    laterale isch\u00c4mie oder linksbelastung t abnormal in anterioren ableitungen"
+    },
+    {
+      "id": 8889,
+      "findings": [
+        "first_degree_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 82,
+      "sex": "M",
+      "hr": 76,
+      "report": "sinus arrhythmia. prolonged pr interval. possible left atrial enlargement. low limb lead voltage. right bundle branch block. non-specific t wave flattening in i,,avl, v5,6."
+    },
+    {
+      "id": 8909,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 82,
+      "sex": "F",
+      "hr": 157,
+      "report": "premature ventricular contraction(s). atrial fibrillation with rapid ventricular response. q waves in ii, iii, avf. st segments are depressed in i, avl, v2-6. t waves are inverted in i, avl. t waves are low or flat in other leads. st segments are elevated"
+    },
+    {
+      "id": 8911,
+      "findings": [
+        "high_grade_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 68,
+      "sex": "M",
+      "hr": 38,
+      "report": "complete av dissociation is present [complete heart block]. atrial rate = 82/min., ventricular rate = 38/min. right axis deviation. r-s transition zone in v leads displaced to the left. low limb lead voltage. possible left posterior fascicular block. non-"
+    },
+    {
+      "id": 9136,
+      "findings": [
+        "high_grade_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 300,
+      "sex": "F",
+      "hr": 106,
+      "report": "atrial tachycardia with 2:1 av block. incomplete right bundle branch block. widespread st-t wave changes probably due to myocardial ischaemia and digitalis effect."
+    },
+    {
+      "id": 9163,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 73,
+      "sex": "M",
+      "hr": 102,
+      "report": "sinus tachycardia. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 9183,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 26,
+      "sex": "M",
+      "hr": 78,
+      "report": "sinusrhythmus lagetyp normal schenkelblock partiell rechts st- hebung v2 + v3 grenzbefund"
+    },
+    {
+      "id": 9247,
+      "findings": [
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 66,
+      "sex": "F",
+      "hr": 66,
+      "report": "sinusrhythmus linkstyp unvollst\u00c4ndiger rechtsschenkelblock qrs(t) abnormal st & t abnormal,  pathologisch"
+    },
+    {
+      "id": 9349,
+      "findings": [
+        "first_degree_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 34,
+      "sex": "M",
+      "hr": 51,
+      "report": "sinusrhythmus a-v block i lagetyp normal unvollst\u00c4ndiger rechtsschenkelblock"
+    },
+    {
+      "id": 9391,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 82,
+      "sex": "M",
+      "hr": 54,
+      "report": "sinusbradykardie mlt av-block 1 pathologisches ekg"
+    },
+    {
+      "id": 9460,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 77,
+      "sex": "F",
+      "hr": 84,
+      "report": "sinusrhythmus a-v block i ueberdrehter linkstyp qrs(t) abnormal verzoegerte r-progression v1-3 pathologisch"
+    },
+    {
+      "id": 9619,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 76,
+      "sex": "M",
+      "hr": 73,
+      "report": "sinusrhythmus a-v block i lagetyp normal st & t abnorm, wahrscheinlich    inferolaterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 9666,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 60,
+      "sex": "F",
+      "hr": 65,
+      "report": "sinusrhythmus p-sinistrocardiale lagetyp normal linkshypertrophie qt-verl\u00c4ngerung 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 9672,
+      "findings": [
+        "normal_sinus",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 16,
+      "sex": "F",
+      "hr": 95,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal"
+    },
+    {
+      "id": 9819,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 60,
+      "sex": "F",
+      "hr": 62,
+      "report": "supraventrikul\u00c4r(a) extrasystoli(er) sinusrytm v\u00c4nster el-axel avvikande qrs(t) f\u00d6rlopp    inferior infarkt     \u00c5lder ej best\u00c4mmbar"
+    },
+    {
+      "id": 9865,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 56,
+      "sex": "M",
+      "hr": 55,
+      "report": "sinusrhythmus normales ekg"
+    },
+    {
+      "id": 9906,
+      "findings": [
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 37,
+      "sex": "M",
+      "hr": 68,
+      "report": "sinusrhythmus  linkstyp  rechtsschenkelblock,vollst\u00e4ndig intraventr. leitungsst\u00f6rung iii,avr,avf,v4  vorhofs\u00fcberbelastung links m\u00f6glich pathologisches ekg"
+    },
+    {
+      "id": 10036,
+      "findings": [
+        "anterior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 89,
+      "sex": "F",
+      "hr": 89,
+      "report": "sinus rhythm. left axis deviation. left anterior fascicular block. voltages are high in limb leads suggesting lvh. qs complexes in v2 and tiny r waves in v3 consistent    with old anteroseptal myocardial infarction. st segments are depressed and t waves i"
+    },
+    {
+      "id": 10051,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 4,
+      "age": 80,
+      "sex": "M",
+      "hr": 53,
+      "report": "premature ventricular contraction(s). atrial fibrillation with rapid ventricular response. right bundle branch block. non-specific st-t wave changes."
+    },
+    {
+      "id": 10065,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 69,
+      "sex": "M",
+      "hr": 145,
+      "report": "rapid, regular supraventricular tachycardia. this may be atrial flutter with 2:1 av block. non-specific st-t wave changes."
+    },
+    {
+      "id": 10148,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 59,
+      "sex": "F",
+      "hr": 73,
+      "report": "sinusrhythmus linkstyp sonst normales ekg"
+    },
+    {
+      "id": 10160,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 72,
+      "sex": "M",
+      "hr": 134,
+      "report": "rhythm is atrial flutter with 2:1 av block. the flutter rate is slower than usual. this arrhythmia is usually associated with organic heart disease. non-specific st-t wave changes."
+    },
+    {
+      "id": 10212,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 84,
+      "sex": "F",
+      "hr": 92,
+      "report": "supraventrikul\u00c4re extrasystole(n) sinusrhythmus linkstyp m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie st & t abnorm, wahrscheinlich    hochlaterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 10223,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 63,
+      "sex": "M",
+      "hr": 89,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal linkshypertrophie"
+    },
+    {
+      "id": 10245,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 78,
+      "sex": "F",
+      "hr": 86,
+      "report": "ventrikul\u00c4re extrasystole(n) sinusrhythmus                                           linkstyp chron. inferiorer infarkt m\u00d6glich"
+    },
+    {
+      "id": 10300,
+      "findings": [
+        "high_grade_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 85,
+      "sex": "F",
+      "hr": 36,
+      "report": "sinusbradykardie a-v block i rechtstyp rechtsschenkelblock"
+    },
+    {
+      "id": 10306,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 73,
+      "sex": "M",
+      "hr": 152,
+      "report": "supraventr. tachyarrhythmie lagetyp normal part. rsb"
+    },
+    {
+      "id": 10307,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 63,
+      "sex": "F",
+      "hr": 95,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 10313,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 76,
+      "sex": "M",
+      "hr": 85,
+      "report": "sinusrhythmus ueberdrehter linkstyp qrs(t) abnormal    inferiorer infarkt     wahrscheinlich alt"
+    },
+    {
+      "id": 10328,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 300,
+      "sex": "F",
+      "hr": 186,
+      "report": "premature ventricular contraction(s). sinus rhythm. grossly prolonged pr interval (0.32 sec). \"dropped beat\" due to second degree av block. st segments are depressed in i, ii, avl, avf, v4,5,6. findings are very similar to 17:6:92."
+    },
+    {
+      "id": 10539,
+      "findings": [
+        "anterior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 83,
+      "sex": "M",
+      "hr": 92,
+      "report": "sinus rhythm. prolonged pr interval. left axis deviation. left anterior fascicular block. qs complexes in v2 and tiny r waves in v3. st segments are depressed in i, avl, v5,6. t waves are inverted in i, avl and flat in v6. consistent with ischaemic heart"
+    },
+    {
+      "id": 10572,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 70,
+      "sex": "M",
+      "hr": 71,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 10590,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 67,
+      "sex": "F",
+      "hr": 59,
+      "report": "sinus rhythm. st segments are slightly depressed in i, avl, v5,6. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 10609,
+      "findings": [
+        "inferior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 44,
+      "sex": "M",
+      "hr": 80,
+      "report": "sinus rhythm. q waves in ii, iii, avf consistent with old inferior    myocardial infarction. st segments are depressed in i, ii, v5,6. t waves are inverted in i, avl, v5,6. findings are likely to be due to ischaemic heart    disease. lateral subendocardia"
+    },
+    {
+      "id": 10632,
+      "findings": [
+        "inferior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 57,
+      "sex": "M",
+      "hr": 56,
+      "report": "ventrikul\u00c4re extrasystole(n) sinusrhythmus p-sinistrocardiale lagetyp normal linkshypertrophie qrs(t) abnorm    anterolateraler myokardschaden nicht auszuschliessen    inferiorer infarkt     alter unbest. 4.46                          unbest\u00c4tigter berich"
+    },
+    {
+      "id": 10754,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 68,
+      "sex": "F",
+      "hr": 77,
+      "report": "sinus rhythm. left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 10759,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 75,
+      "sex": "M",
+      "hr": 99,
+      "report": "sinus rhythm. no definite pathology."
+    },
+    {
+      "id": 10771,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 300,
+      "sex": "F",
+      "hr": 100,
+      "report": "sinus rhythm. right axis deviation. r-s transition zone in v leads displaced to the left. incomplete right bundle branch block."
+    },
+    {
+      "id": 10792,
+      "findings": [
+        "first_degree_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 67,
+      "sex": "M",
+      "hr": 52,
+      "report": "sinus rhythm prolonged pr interval left anterior fascicular block right bundle branch block bifascicular block"
+    },
+    {
+      "id": 10950,
+      "findings": [
+        "anterior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 59,
+      "sex": "M",
+      "hr": 110,
+      "report": "sinus rhythm. possible left atrial enlargement. non-specific intraventricular block. left ventricular hypertrophy. q waves in v2 suggesting old anteroseptal  myocardial infarction. st segments are depressed and t waves inverted in i,    avl, v2-5. finding"
+    },
+    {
+      "id": 11139,
+      "findings": [
+        "inferior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 61,
+      "sex": "M",
+      "hr": 73,
+      "report": "sinus rhythm. voltages are high in limb leads suggesting lvh. q waves and t wave inversion in ii, iii, avf  consistent with inferior myocardial infarction of uncertain age. slight st segment elevation in iii, recent damage  cannot be excluded. st segments"
+    },
+    {
+      "id": 11343,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 87,
+      "sex": "F",
+      "hr": 142,
+      "report": "regelm\u00c4ssiger rhythmus, keine p-welle erkannt rechtstyp qrs(t) abnormal    anteroseptaler infarkt     alter unbest.    hochlateraler infarkt m\u00d6glich st abnormal, m\u00d6glicherweise    inferiorer innenschichtsschaden"
+    },
+    {
+      "id": 11386,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 86,
+      "sex": "F",
+      "hr": 72,
+      "report": "sinusrhythmus llt t fehlend mit v1-v6 grenzbefund"
+    },
+    {
+      "id": 11462,
+      "findings": [
+        "first_degree_av_block",
+        "normal_sinus"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 300,
+      "sex": "M",
+      "hr": 81,
+      "report": "sinusrhythmus a-v block i linkstyp"
+    },
+    {
+      "id": 11500,
+      "findings": [
+        "high_grade_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 300,
+      "sex": "F",
+      "hr": 121,
+      "report": "av-knotenrhythmus ueberdrehter linkstyp linksanteriorer hemiblock rechtsschenkelblock bifaszikul\u00c4rer block qrs(t) abnormal av-block 2. grades typ i pathologisch"
+    },
+    {
+      "id": 11731,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 42,
+      "sex": "F",
+      "hr": 106,
+      "report": "sinustachykardie lagetyp normal sonst normales ekg 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 11748,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 71,
+      "sex": "F",
+      "hr": 73,
+      "report": "sinus rhythm. prolonged pr interval. possible left atrial enlargement. q waves in ii, iii, avf consistent with old inferior  myocardial infarction. qs complexes in v2 and tiny r waves in v3 suggesting old anteroseptal myocardial infarction. t waves are in"
+    },
+    {
+      "id": 11836,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 81,
+      "sex": "F",
+      "hr": 102,
+      "report": "sinus tachycardia. left ventricular hypertrophy. st segments are depressed and t waves inverted in i,    ii, avl, v4,5,6. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 11886,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 64,
+      "sex": "F",
+      "hr": 96,
+      "report": "f\u00d6rmaksflimmer/-fladder st-t s\u00c4nkning, s\u00c5som vid    anterolateral ischemi eller v\u00c4nster belastning t-f\u00d6r\u00c4ndring, s\u00c5som vid    inferolateral myokardaffektion"
+    },
+    {
+      "id": 11894,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 39,
+      "sex": "M",
+      "hr": 114,
+      "report": "sinustachykardi avvikande qrs(t) f\u00d6rlopp    h\u00d6g lateral myokardskada b\u00d6r \u00d6verv\u00c4gas st & t abnormal, \u00d6verv\u00c4g f\u00c4rsk    anteroseptal peri- eller myokardskada"
+    },
+    {
+      "id": 12023,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 52,
+      "sex": "F",
+      "hr": 73,
+      "report": "sinus rhythm. incomplete right bundle branch block. non-specific st-t wave changes in anterior chest leads. myocardial ischaemia is a possible cause. Edit: ASMI 15, CRBBB, (CRBBB)"
+    },
+    {
+      "id": 12144,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 40,
+      "sex": "M",
+      "hr": 72,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 12149,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 77,
+      "sex": "F",
+      "hr": 99,
+      "report": "atrial fibrillation with rapid ventricular response. right axis deviation. non-specific intraventricular delay. st segments are depressed and t waves inverted in ii,    iii, avf, v5,6. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 12398,
+      "findings": [
+        "anterior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 62,
+      "sex": "M",
+      "hr": 64,
+      "report": "sinus rhythm. left axis deviation. left anterior fascicular block. probable old anteroseptal myocardial infarct. voltages are high in limb leads suggesting lvh. st segments are depressed and t waves inverted in i,    avl, v4,5,6. this may be due to lv str"
+    },
+    {
+      "id": 12424,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 65,
+      "sex": "F",
+      "hr": 57,
+      "report": "sinusrhythmus a-v block i linkstyp"
+    },
+    {
+      "id": 12455,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 61,
+      "sex": "F",
+      "hr": 54,
+      "report": "trace only requested."
+    },
+    {
+      "id": 12507,
+      "findings": [
+        "ischemia",
+        "lbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 64,
+      "sex": "M",
+      "hr": 124,
+      "report": "tachykardes vorhofflimmern lagetyp normal unspezifische intraventrikul\u00c4re leitungsst\u00d6rung m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie qrs(t) abnorm    anteroseptaler myokardschaden nicht auszuschliessen st & t abnorm, wahrscheinlich    anterolateral"
+    },
+    {
+      "id": 12542,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 83,
+      "sex": "F",
+      "hr": 61,
+      "report": "vorhofflimmern normokard bis bradykard lagetyp normal pathologisch"
+    },
+    {
+      "id": 12547,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 80,
+      "sex": "F",
+      "hr": 85,
+      "report": "premature ventricular contraction(s). premature atrial contraction(s). sinus rhythm. left axis deviation. left anterior fascicular block. qs complexes in v2,3,4 consistent with old    anterior myocardial infarction. st segments are depressed in i, avl. t"
+    },
+    {
+      "id": 12606,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 78,
+      "sex": "F",
+      "hr": 67,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 12612,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 54,
+      "sex": "M",
+      "hr": 65,
+      "report": "trace only requested."
+    },
+    {
+      "id": 12632,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 61,
+      "sex": "F",
+      "hr": 106,
+      "report": "atrial fibrillation with rapid ventricular response. low limb lead voltage. otherwise normal ecg."
+    },
+    {
+      "id": 12767,
+      "findings": [
+        "rbbb",
+        "sinus_tachycardia"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 79,
+      "sex": "F",
+      "hr": 91,
+      "report": "uniforme ves, teilweise trigeminie sinustachykardie ueberdrehter linkstyp st-senkung in v4-6 unvollst\u00c4ndiger rechtsschenkelblock mit strain"
+    },
+    {
+      "id": 12891,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 54,
+      "sex": "M",
+      "hr": 146,
+      "report": "sinustachykardie m\u00d6glicherweise wpw typ b lagetyp normal st & t abnorm, wahrscheinlich    anteriore isch\u00c4mie oder linksbelastung    laterale isch\u00c4mie oder linksbelastung t abnorm in inferolateralen ableitungen 4.46                          unbest\u00c4tigter b"
+    },
+    {
+      "id": 12933,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 86,
+      "sex": "M",
+      "hr": 28,
+      "report": "trace only requested."
+    },
+    {
+      "id": 12945,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 79,
+      "sex": "F",
+      "hr": 102,
+      "report": "atrial fibrillation with rapid ventricular response. otherwise no definite pathology."
+    },
+    {
+      "id": 12948,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 66,
+      "sex": "M",
+      "hr": 166,
+      "report": "tachykardes vorhofflimmern lagetyp normal"
+    },
+    {
+      "id": 12986,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 60,
+      "sex": "M",
+      "hr": 150,
+      "report": "rhythm is atrial flutter with 2:1 av block. incomplete right bundle branch block. atrial flutter is usually associated with organic heart disease."
+    },
+    {
+      "id": 13013,
+      "findings": [
+        "anterior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 58,
+      "sex": "M",
+      "hr": 79,
+      "report": "sinusrhythmus lagetyp normal qrs(t) abnormal    anteroseptaler infarkt     wahrscheinlich alt    hochlateraler infarkt m\u00d6glich st & t abnormal, wahrscheinlich    laterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 13228,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 4,
+      "age": 76,
+      "sex": "F",
+      "hr": 70,
+      "report": "sinusrhythmus ueberdrehter linkstyp linksanteriorer hemiblock rechtsschenkelblock av-block 1.grades pathologisch"
+    },
+    {
+      "id": 13318,
+      "findings": [
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 58,
+      "sex": "M",
+      "hr": 73,
+      "report": "sinusrhythmus p-verbreiterung linkstyp qrs(t) abnorm    inferiorer infarkt     alter unbest. t abnorm in anterolateralen ableitungen 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 13464,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 67,
+      "sex": "M",
+      "hr": 66,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal rechtsschenkelblock 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 13556,
+      "findings": [
+        "anterior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 67,
+      "sex": "M",
+      "hr": 57,
+      "report": "sinusrhythmus a-v block i verdacht auf p-sinistrocardiale ueberdrehter linkstyp unspezifischer intraventrikul\u00c4rer block qrs(t) abnorm    anteroseptaler infarkt     m\u00d6gl. akut 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 13577,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 82,
+      "sex": "F",
+      "hr": 149,
+      "report": "supraventrikul\u00c4re tachykardie lagetyp normal periphere niederspannung qrs(t) abnorm    anteroseptaler infarkt     wahrscheinlich alt st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4tigter b"
+    },
+    {
+      "id": 13621,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 59,
+      "sex": "M",
+      "hr": 75,
+      "report": "sinusrhythmus lagetyp normal normales ekg"
+    },
+    {
+      "id": 13654,
+      "findings": [
+        "anterior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 44,
+      "sex": "F",
+      "hr": 70,
+      "report": "vorhofflimmern/-flattern rechtstyp qrs(t) abnorm    anteroseptaler infarkt     alter unbest. st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung t abnorm in anterioren ableitungen 4.4"
+    },
+    {
+      "id": 13725,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 55,
+      "sex": "M",
+      "hr": 66,
+      "report": "sinus rhythm. incomplete right bundle branch block. rather deep but narrow q waves in lateral leads may  indicate septal hypertrophy. otherwise normal ecg."
+    },
+    {
+      "id": 13767,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 57,
+      "sex": "F",
+      "hr": 66,
+      "report": "sinusrhythmus normales ekg"
+    },
+    {
+      "id": 13775,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 58,
+      "sex": "M",
+      "hr": 51,
+      "report": "sinusrhythmus lagetyp normal st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung t abnorm in anterioren ableitungen 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 13832,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 79,
+      "sex": "M",
+      "hr": 88,
+      "report": "atrial fibrillation. st segments are depressed in ii, iii, avf, v4,5,6. findings may be due to myocardial.ischaemia and  digitalis effect."
+    },
+    {
+      "id": 13891,
+      "findings": [
+        "inferior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 71,
+      "sex": "M",
+      "hr": 62,
+      "report": "sinusrytm inkomplett v\u00c4nstersidigt sk\u00c4nkelblock v\u00c4nster kammarhypertrofi avvikande qrs(t) f\u00d6rlopp    inferior infarkt     \u00c5lder ej best\u00c4mmbar"
+    },
+    {
+      "id": 13938,
+      "findings": [
+        "high_grade_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 300,
+      "sex": "M",
+      "hr": 112,
+      "report": "sinusarrhythmie                                         linkstyp av- block 2. grades                                     intraventr. leitungsstoerung i. v1 t- veraenderungen hohes t in v2, 3 ekg pathologisch"
+    },
+    {
+      "id": 13987,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 59,
+      "sex": "M",
+      "hr": 149,
+      "report": "tachykardes vorhofflimmern lagetyp normal m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie t abnorm in inferioren ableitungen"
+    },
+    {
+      "id": 14009,
+      "findings": [
+        "high_grade_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 300,
+      "sex": "M",
+      "hr": 94,
+      "report": "av- block 2. grades typ i                               linkstyp intraventr. leitungsstoerung f, v1                      ekg pathologisch"
+    },
+    {
+      "id": 14019,
+      "findings": [
+        "anterior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 87,
+      "sex": "F",
+      "hr": 40,
+      "report": "junctional bradycardia rate 41/min. underlying atrial flutter/fibrillation. left axis deviation. intraventricular conduction delay.  probable anteroseptal infarct of indeterminate age. prolonged qt interval: exclude electrolyte disturbance. nb: this brady"
+    },
+    {
+      "id": 14070,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 61,
+      "sex": "M",
+      "hr": 152,
+      "report": "a rapid regular supraventricular tachycardia is present. this is probably atrial flutter with 2:1 av block. right bundle branch block. left ventricular hypertrophy. non-specific st-t wave changes."
+    },
+    {
+      "id": 14083,
+      "findings": [
+        "atrial_flutter",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 60,
+      "sex": "M",
+      "hr": 129,
+      "report": "trace only requested."
+    },
+    {
+      "id": 14102,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 59,
+      "sex": "M",
+      "hr": 174,
+      "report": "atrial fibrillation with rapid ventricular response. non-specific st-t wave changes."
+    },
+    {
+      "id": 14109,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 52,
+      "sex": "M",
+      "hr": 59,
+      "report": "premature atrial contraction(s). sinus rhythm. left axis deviation. r-s transition zone in v leads displaced to the left. left anterior fascicular block. incomplete right bundle branch block."
+    },
+    {
+      "id": 14127,
+      "findings": [
+        "first_degree_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 38,
+      "sex": "M",
+      "hr": 70,
+      "report": "sinus rhythm. prolonged pr interval. left axis deviation. r-s transition zone in v leads displaced to the right. left anterior fascicular block. incomplete right bundle branch block."
+    },
+    {
+      "id": 14151,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 58,
+      "sex": "F",
+      "hr": 52,
+      "report": "sinusrhythmus lagetyp normal normales ekg"
+    },
+    {
+      "id": 14221,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 83,
+      "sex": "F",
+      "hr": 66,
+      "report": "vorhofflimmern/-flattern lagetyp normal"
+    },
+    {
+      "id": 14290,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 62,
+      "sex": "F",
+      "hr": 79,
+      "report": "atrial fibrillation. qs complexes in v2 suggesting old anteroseptal infarct. non-specific st-t wave changes in lateral leads."
+    },
+    {
+      "id": 14333,
+      "findings": [
+        "anterior_mi",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 87,
+      "sex": "F",
+      "hr": 73,
+      "report": "sinus rhythm. prolonged pr interval. tiny r waves in v2,3 suggesting old anteroseptal infarct. st segments are depressed and t waves inverted in i,    ii, avl, avf, v4,5,6. this may be due to lv strain or ischaemia."
+    },
+    {
+      "id": 14369,
+      "findings": [
+        "ischemia",
+        "lbbb",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 68,
+      "sex": "F",
+      "hr": 85,
+      "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 14467,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 72,
+      "sex": "M",
+      "hr": 74,
+      "report": "premature atrial contraction(s). sinus rhythm. prolonged pr interval. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 14665,
+      "findings": [
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 88,
+      "sex": "M",
+      "hr": 90,
+      "report": "sinus rhythm. prolonged pr interval. left axis deviation. t waves are inverted in i, avl and low or flat in    v4,5,6. non-specific but consistent with myocardial ischaemia."
+    },
+    {
+      "id": 14675,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 72,
+      "sex": "F",
+      "hr": 121,
+      "report": "atrial fibrillation with rapid ventricular response. minor non-specific st-t wave changes in i, avl."
+    },
+    {
+      "id": 14792,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 78,
+      "sex": "F",
+      "hr": 125,
+      "report": "tachykardes vorhofflimmern linkstyp"
+    },
+    {
+      "id": 14888,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 80,
+      "sex": "F",
+      "hr": 58,
+      "report": "sinusrhythmus verdacht auf p-sinistrocardiale ueberdrehter linkstyp linksschenkelblock"
+    },
+    {
+      "id": 14937,
+      "findings": [
+        "anterior_mi",
+        "lbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 78,
+      "sex": "F",
+      "hr": 82,
+      "report": "trace only requested."
+    },
+    {
+      "id": 14965,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 74,
+      "sex": "M",
+      "hr": 38,
+      "report": "sinus rhythm. left ventricular hypertrophy. st-t wave changes consistent with lv strain."
+    },
+    {
+      "id": 15064,
+      "findings": [
+        "first_degree_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 81,
+      "sex": "M",
+      "hr": 79,
+      "report": "ventrikul\u00c4re extrasystole(n) ventrikulaere extrasystolen multiform > 5 / min a-v block i linkstyp sinusrhythmus intraventr. leitungsstoerung i, ii, iii, avf, avl avr st- senkung v4 - v6 t- veraenderungen neg i, avl ekg pathologisch"
+    },
+    {
+      "id": 15106,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 88,
+      "sex": "F",
+      "hr": 134,
+      "report": "atrial tachycardia with 2:1 av block. otherwise no definite pathology."
+    },
+    {
+      "id": 15117,
+      "findings": [
+        "normal_sinus",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 55,
+      "sex": "M",
+      "hr": 57,
+      "report": "sinus rhythm. incomplete right bundle branch block. otherwise normal ecg. Edit: NORM 80, IRBBB, (NORM 100, IRBBB)"
+    },
+    {
+      "id": 15335,
+      "findings": [
+        "anterior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 56,
+      "sex": "M",
+      "hr": 62,
+      "report": "sinusrhythmus p-sinistrocardiale lagetyp normal qrs(t) abnorm    anteroseptaler infarkt     m\u00d6gl. akut 4.46                          unbest\u00c4tigter bericht Edit: ASMI 100, LMI 100, (ASMI 100, ISCAL, IVCB)"
+    },
+    {
+      "id": 15368,
+      "findings": [
+        "high_grade_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 82,
+      "sex": "F",
+      "hr": 58,
+      "report": "supraventrikul\u00c4re extrasystole(n), trigeminus linkstyp qrs(t) abnorm    anteroseptaler myokardschaden m\u00d6glich st & t abnorm, wahrscheinlich    hochlaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 15496,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 65,
+      "sex": "F",
+      "hr": 95,
+      "report": "vorhofflimmern/-flattern ueberdrehter linkstyp qrs(t) abnorm    anteroseptaler infarkt     alter unbest.    inferiorer infarkt     wahrscheinlich alt st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung 4.46"
+    },
+    {
+      "id": 15500,
+      "findings": [
+        "anterior_mi",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 83,
+      "sex": "F",
+      "hr": 63,
+      "report": "sinusrhythmus a-v block i lagetyp normal m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie qrs(t) abnorm    anteroseptaler infarkt     wahrscheinlich alt st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung 4.46"
+    },
+    {
+      "id": 15513,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 88,
+      "sex": "M",
+      "hr": 140,
+      "report": "tachykardes vorhofflimmern lagetyp normal periphere niederspannung"
+    },
+    {
+      "id": 15521,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 73,
+      "sex": "M",
+      "hr": 88,
+      "report": "sinusrhythmus llt sicherer chronischer inderiorer anteroseptaler infarkt pathologisches ekg"
+    },
+    {
+      "id": 15523,
+      "findings": [
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 78,
+      "sex": "F",
+      "hr": 113,
+      "report": "sinustachykardie linkstyp m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie qrs(t) abnorm    anteroseptaler myokardschaden m\u00d6glich    inferiorer infarkt     wahrscheinlich alt st & t abnorm, wahrscheinlich    hochlaterale isch\u00c4mie oder linksbelastung 4.46"
+    },
+    {
+      "id": 15657,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 56,
+      "sex": "M",
+      "hr": 68,
+      "report": "ventrikul\u00c4re extrasystole(n) sinusrhythmus a-v block i verdacht auf p-sinistrocardiale ueberdrehter linkstyp rechtsschenkelblock qrs(t) abnorm    anterolateraler infarkt m\u00d6glich    inferiorer infarkt     wahrscheinlich alt 4.46                          un"
+    },
+    {
+      "id": 15739,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 65,
+      "sex": "F",
+      "hr": 60,
+      "report": "nodal rytm v\u00c4nster el-axel avvikande qrs(t) f\u00d6rlopp    anteroseptal infarkt     sannolikt \u00c4ldre    inferior infarkt     \u00c5lder ej best\u00c4mmbar t-f\u00d6r\u00c4ndring, s\u00c5som vid    anterolateral myokardaffektion"
+    },
+    {
+      "id": 15804,
+      "findings": [
+        "first_degree_av_block",
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 41,
+      "sex": "M",
+      "hr": 186,
+      "report": "sinusbradykardi amplitudkriterier f\u00d6r v\u00c4nster kammarhypertrofi avvikande qrs(t) f\u00d6rlopp    lateral myokardskada kan ej uteslutas"
+    },
+    {
+      "id": 15834,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 82,
+      "sex": "F",
+      "hr": 70,
+      "report": "f\u00d6rmaksflimmer/-fladder v\u00c4nster el-axel qt f\u00d6rl\u00c4ngd"
+    },
+    {
+      "id": 15851,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 70,
+      "sex": "M",
+      "hr": 102,
+      "report": "tachykardes vorhofflimmern linkstyp periphere niederspannung unvollst\u00c4ndiger rechtsschenkelblock st-senkung in v5-6"
+    },
+    {
+      "id": 15982,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 63,
+      "sex": "M",
+      "hr": 73,
+      "report": "sinus rhythm. non-specific intraventricular delay. probableleft ventricular hypertrophy. non-specific t wave flattening in i,avl."
+    },
+    {
+      "id": 15988,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 71,
+      "sex": "F",
+      "hr": 75,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 15989,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 68,
+      "sex": "M",
+      "hr": 53,
+      "report": "sinus- bradykardie                                      anteriorer hemiblock links                              ueberdrehter linkstyp intraventr. leitungsstoerung ii, avf, v2, v1            t- veraenderungen neg iii, v1, hoch und spitz in v2, v3 ekg patho"
+    },
+    {
+      "id": 16017,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 68,
+      "sex": "M",
+      "hr": 68,
+      "report": "sinusrhythmus linkstyp unvollst\u00c4ndiger rechtsschenkelblock flaches t in avf, v1 pathologisches ekg"
+    },
+    {
+      "id": 16038,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "ischemia",
+        "lbbb",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 5,
+      "age": 72,
+      "sex": "M",
+      "hr": 103,
+      "report": "supraventrikul\u00c4re extrasystole(n) sinustachykardie linkstyp periphere niederspannung linksschenkelblock kammerhypertrophie lvh sicher"
+    },
+    {
+      "id": 16096,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 57,
+      "sex": "F",
+      "hr": 64,
+      "report": "sinus rhythm. compared with tracing of 7:6:90, left bundle branch  block has developed. this obscures further interpretation."
+    },
+    {
+      "id": 16100,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 67,
+      "sex": "F",
+      "hr": 62,
+      "report": "sinusrhythmus lagetyp normal linksschenkelblock linkshypertrophie m\u00d6glich 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 16149,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 72,
+      "sex": "M",
+      "hr": 65,
+      "report": "sinusrhythmus lagetyp normal normales ekg"
+    },
+    {
+      "id": 16151,
+      "findings": [
+        "high_grade_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 87,
+      "sex": "F",
+      "hr": 27,
+      "report": "sinusbradykardie ueberdrehter linkstyp linksschenkelblock av-block 2.grades typ mobitz mit 3:1 \u00dcberleitung"
+    },
+    {
+      "id": 16189,
+      "findings": [
+        "ischemia",
+        "lbbb",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 88,
+      "sex": "F",
+      "hr": 58,
+      "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 16271,
+      "findings": [
+        "high_grade_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 81,
+      "sex": "M",
+      "hr": 37,
+      "report": "amended report. regular bradycardia. initially rhythm was thought to be junctional , but inconspicuous p waves are present and there is actually complete av dissociation. incomplete right bundle branch block. q waves in ii, iii, avf consistent with old in"
+    },
+    {
+      "id": 16401,
+      "findings": [
+        "atrial_flutter",
+        "high_grade_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 70,
+      "sex": "M",
+      "hr": 132,
+      "report": "atrial flutter with 4:1 av block. otherwise no definite pathology."
+    },
+    {
+      "id": 16408,
+      "findings": [
+        "first_degree_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 76,
+      "sex": "M",
+      "hr": 67,
+      "report": "sinus rhythm. prolonged pr interval. compared with tracing of earlier today. atrial fibrillation has reverted to sinus rhythm. st segments are depressed in i, ii, v4,5,6. non-specific but consistent with myocardial ischaemia and digitalis effect."
+    },
+    {
+      "id": 16442,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 61,
+      "sex": "M",
+      "hr": 66,
+      "report": "sinus rhythm. no definite pathology."
+    },
+    {
+      "id": 16474,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 80,
+      "sex": "F",
+      "hr": 71,
+      "report": "sinus rhythm. qs complexes in v2 and tiny r waves in v3 consistent    with old anteroseptal myocardial infarction."
+    },
+    {
+      "id": 16493,
+      "findings": [
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 63,
+      "sex": "F",
+      "hr": 110,
+      "report": "sinustachykardie ueberdrehter linkstyp t abnorm in anterioren ableitungen    inferioren ableitungen 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 16505,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 52,
+      "sex": "M",
+      "hr": 97,
+      "report": "sinusrhythmus lagetyp normal normales ekg"
+    },
+    {
+      "id": 16530,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 67,
+      "sex": "F",
+      "hr": 129,
+      "report": "trace only requested."
+    },
+    {
+      "id": 16541,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 60,
+      "sex": "F",
+      "hr": 55,
+      "report": "sinus rhythm. low limb lead voltage. otherwise normal ecg."
+    },
+    {
+      "id": 16552,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 300,
+      "sex": "M",
+      "hr": 85,
+      "report": "sinus rhythm. st segments are depressed in ii, iii, avf, v4,5,6. t waves are flat or slightly inverted in these leads. non-specific but consistent with myocardial ischaemia."
+    },
+    {
+      "id": 16581,
+      "findings": [
+        "anterior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 83,
+      "sex": "F",
+      "hr": 164,
+      "report": "there is very gross skeletal muscle artifact. sinus rhythm (rate = 74/min) qs complexes in v2,3 and q waves in v4. st segments are elevated in v2,3. st segments are depressed in i, avl, v5,6. t waves are inverted in i, avl, v3-6. consistent with ischaemic"
+    },
+    {
+      "id": 16618,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 39,
+      "sex": "F",
+      "hr": 67,
+      "report": "sinusrhythmus lagetyp normal periphere niederspannung"
+    },
+    {
+      "id": 16642,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 61,
+      "sex": "M",
+      "hr": null,
+      "report": "sinus rhythm incomplete right bundle branch block. t wave inversion in v1-v3 may be due to clockwise  cardiac rotation but anterior ischaemia cannot be excluded."
+    },
+    {
+      "id": 16646,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 29,
+      "sex": "M",
+      "hr": 64,
+      "report": "sinusrhythmus lagetyp normal unspezifische intraventrikul\u00c4re leitungsst\u00d6rung unspezifisch abnormes st-t (hebung)"
+    },
+    {
+      "id": 16791,
+      "findings": [
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 75,
+      "sex": "M",
+      "hr": 58,
+      "report": "interponierte ventrikul\u00c4re extrasystole(n) sinus arrhythmie p-verbreiterung schwierig bestimmbare qrs-achse periphere niederspannung rechtsschenkelblock qrs(t) abnorm    anterolateraler infarkt m\u00d6glich    inferiorer infarkt     alter unbest. 4.46"
+    },
+    {
+      "id": 16808,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 66,
+      "sex": "F",
+      "hr": 79,
+      "report": "sinus rhythm. right bundle branch block."
+    },
+    {
+      "id": 16834,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 87,
+      "sex": "F",
+      "hr": 118,
+      "report": "tachykardes vorhofflimmern lagetyp normal"
+    },
+    {
+      "id": 16940,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 50,
+      "sex": "M",
+      "hr": 92,
+      "report": "sinus rhythm. anterolateral t wave changes consistent with ischemia  or lv strain."
+    },
+    {
+      "id": 16989,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 69,
+      "sex": "M",
+      "hr": 112,
+      "report": "sinus tachycardia. left axis deviation. qs complexes in v2,3 consistent with old anteroseptal    myocardial infarction. q waves in ii, iii, avf consistent with old inferior    myocardial infarction."
+    },
+    {
+      "id": 17032,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 68,
+      "sex": "M",
+      "hr": 72,
+      "report": "sinusrhythmus lagetyp normal unspezifische intraventrikul\u00c4re leitungsst\u00d6rung qrs(t) abnormal    inferiorer myokardschaden m\u00d6glich st & t abnormal, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung t abnormal in anterioren ableitungen"
+    },
+    {
+      "id": 17050,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 86,
+      "sex": "F",
+      "hr": 78,
+      "report": "sinusrhythmus a-v block i linkstyp inferiorer anteriorer infarkt chronisch moeglich verzoegerte r- progression st- senkung i, avl t- veraenderungen iii, avf ekg pathologisch"
+    },
+    {
+      "id": 17386,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 81,
+      "sex": "M",
+      "hr": 94,
+      "report": "tachykardes vorhofflimmern lagetyp normal"
+    },
+    {
+      "id": 17419,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 42,
+      "sex": "F",
+      "hr": 68,
+      "report": "sinusrhythmus lagetyp normal qrs(t) abnorm    anteroseptaler infarkt     alter unbest."
+    },
+    {
+      "id": 17447,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 88,
+      "sex": "F",
+      "hr": 117,
+      "report": "sinustachykardie ueberdrehter linkstyp linksanteriorer hemiblock linkshypertrophie intraventr. leitungsst\u00d6rung in v4 verz\u00d6gerte r-progression in v1-v4 path. ekg"
+    },
+    {
+      "id": 17487,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 71,
+      "sex": "F",
+      "hr": 90,
+      "report": "sinusrhythmus lagetyp normal qrs(t) abnormal    anteroseptaler infarkt     wahrscheinlich alt"
+    },
+    {
+      "id": 17523,
+      "findings": [
+        "first_degree_av_block",
+        "normal_sinus"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 19,
+      "sex": "M",
+      "hr": 62,
+      "report": "sinus arrhythmie a-v block i lagetyp normal"
+    },
+    {
+      "id": 17540,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 74,
+      "sex": "M",
+      "hr": 56,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 17586,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 65,
+      "sex": "M",
+      "hr": 97,
+      "report": "ventrikul\u00c4re extrasystole(n) sinus arrhythmie p-sinistrocardiale rechtstyp periphere niederspannung qrs(t) abnorm    anteroseptaler infarkt     alter unbest. 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 17615,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 80,
+      "sex": "F",
+      "hr": 77,
+      "report": "sinus rhythm. prolonged pr interval. otherwise normal ecg."
+    },
+    {
+      "id": 17652,
+      "findings": [
+        "lvh"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 76,
+      "sex": "F",
+      "hr": 90,
+      "report": "sinus rhythm. left ventricular hypertrophy. non-specific t wave inversion in v2. lead v5 shows artifact."
+    },
+    {
+      "id": 17740,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 46,
+      "sex": "M",
+      "hr": 80,
+      "report": "sinus rhythm. normal ecg."
+    },
+    {
+      "id": 17786,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 300,
+      "sex": "F",
+      "hr": 72,
+      "report": "sinusrhythmus a-v block i ueberdrehter linkstyp ventr. extrasystolen multiform 2-er salve               anter. hemiblock links                                  intraventr. leitungsstoerung iii,l, f, v1               infarkt inferior chronisch moeglich"
+    },
+    {
+      "id": 17833,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 76,
+      "sex": "F",
+      "hr": 50,
+      "report": "sinus rhythm. left axis deviation. left bundle branch block, this is most commonly due to    ischaemic heart disease."
+    },
+    {
+      "id": 17862,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 76,
+      "sex": "F",
+      "hr": 165,
+      "report": "atrial fibrillation with rapid ventricular response. non-specific intraventricular block. q waves and st segment elevation in v2-6 consistent  with anterior and lateral myocardial infarction which is probably recent. q waves and slight st segment elevatio"
+    },
+    {
+      "id": 17988,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 66,
+      "sex": "F",
+      "hr": 84,
+      "report": "sinus rhythm. left bundle branch block."
+    },
+    {
+      "id": 18094,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 300,
+      "sex": "M",
+      "hr": 85,
+      "report": "sinusrhythmus a-v block i ueberdrehter linkstyp unspezifischer intraventrikul\u00c4rer block qrs(t) abnormal    septaler infarkt nicht auszuschliessen"
+    },
+    {
+      "id": 18101,
+      "findings": [
+        "high_grade_av_block",
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 75,
+      "sex": "M",
+      "hr": 115,
+      "report": "rhythm is atrial tachycardia with 2:1 av block and rapid ventricular response. left axis deviation. right bundle branch block."
+    },
+    {
+      "id": 18164,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 79,
+      "sex": "M",
+      "hr": 65,
+      "report": "sinus rhythm. prolonged pr interval. left axis deviation. non-specific intraventricular block. old anterior and inferolateral myocardial infarcts."
+    },
+    {
+      "id": 18165,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 59,
+      "sex": "M",
+      "hr": 116,
+      "report": "sinus tachycardia. low limb lead voltage. t waves are inverted in i, avl, v4,5,6. findings are likely to be due to ischaemic heart    disease. the age of the changes is uncertain."
+    },
+    {
+      "id": 18485,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 80,
+      "sex": "F",
+      "hr": 108,
+      "report": "g tachykardes vorhofflimmern lagetyp normal"
+    },
+    {
+      "id": 18705,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 70,
+      "sex": "M",
+      "hr": 69,
+      "report": "supraventrikul\u00c4re extrasystole(n) sinusrhythmus verdacht auf p-sinistrocardiale ueberdrehter linkstyp periphere niederspannung qrs(t) abnorm    anteriorer infarkt     alter unbest.    inferiorer infarkt     wahrscheinlich alt t abnorm in lateralen ableitu"
+    },
+    {
+      "id": 18724,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block",
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 4,
+      "age": 67,
+      "sex": "F",
+      "hr": 63,
+      "report": "sinusrhythmus a-v block i verdacht auf p-sinistrocardiale schwierig bestimmbare qrs-achse rechtsschenkelblock qrs(t) abnorm    anteroseptaler infarkt     wahrscheinlich alt    inferiorer infarkt     alter unbest. 4.46                          unbest\u00c4tigte"
+    },
+    {
+      "id": 18770,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "ischemia",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 4,
+      "age": 72,
+      "sex": "F",
+      "hr": 69,
+      "report": "vorhofflimmern/-flattern ueberdrehter linkstyp unvollst\u00c4ndiger rechtsschenkelblock qrs(t) abnorm    anteriorer infarkt     alter unbest.    inferiorer infarkt     alter unbest. st & t abnorm, wahrscheinlich    laterale isch\u00c4mie oder linksbelastung 4.46"
+    },
+    {
+      "id": 18777,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 81,
+      "sex": "M",
+      "hr": 105,
+      "report": "g ventrikul\u00c4re extrasystole(n) tachykardes vorhofflimmern linkstyp linksschenkelblock linkshypertrophie m\u00d6glich"
+    },
+    {
+      "id": 18812,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 80,
+      "sex": "M",
+      "hr": 94,
+      "report": "vorhofflimmern/-flattern linkstyp qrs(t) abnorm    anteroseptaler infarkt     alter unbest.    inferiorer infarkt     alter unbest. st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4tigter be"
+    },
+    {
+      "id": 19082,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 56,
+      "sex": "F",
+      "hr": 67,
+      "report": "supraventrikul\u00c4re extrasystole(n) supraventrikul\u00c4re arrhythmie ueberdrehter linkstyp linksanteriorer hemiblock rechtsschenkelblock bifaszikul\u00c4rer block qrs(t) abnorm    anteroseptaler myokardschaden m\u00d6glich 4.46                          unbest\u00c4tigter beri"
+    },
+    {
+      "id": 19164,
+      "findings": [
+        "high_grade_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 89,
+      "sex": "F",
+      "hr": 79,
+      "report": "vorhofflimmern/-flattern lagetyp normal st & t abnorm, wahrscheinlich    laterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 19170,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 73,
+      "sex": "M",
+      "hr": 112,
+      "report": "tachykardes vorhofflimmern linkstyp st & t abnorm, wahrscheinlich    laterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 19204,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 62,
+      "sex": "F",
+      "hr": 68,
+      "report": "sinusrhythmus lagetyp normal periphere niederspannung t biphasisch in v1-4, biphasisch bis flach in extre- mit\u00c4tenableitungen qt verl\u00c4ngert (0,44-0,52)"
+    },
+    {
+      "id": 19276,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 70,
+      "sex": "F",
+      "hr": 59,
+      "report": "sinusrhythmus a-v block i p-verbreiterung linkstyp st & t abnormal, wahrscheinlich    hochlaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 19281,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 74,
+      "sex": "F",
+      "hr": 52,
+      "report": "sinusrhythmus ueberdrehter linkstyp linksschenkelblock linkshypertrophie m\u00d6glich"
+    },
+    {
+      "id": 19369,
+      "findings": [
+        "anterior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 81,
+      "sex": "M",
+      "hr": 80,
+      "report": "sinusrhythmus a-v block i lagetyp normal m\u00c4ssige amplitudenkriterien f#r linkshypertrophie qrs(t) abnormal    anteroseptaler myokardschaden nicht auszuschliessen st & t abnormal, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 19402,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 62,
+      "sex": "M",
+      "hr": 68,
+      "report": "sinusrhythmus lagetyp normal qrs(t) abnormal    inferiorer infarkt     wahrscheinlich alt"
+    },
+    {
+      "id": 19438,
+      "findings": [
+        "rbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 30,
+      "sex": "M",
+      "hr": 71,
+      "report": "sinusrhythmus lagetyp normal unvollst\u00c4ndiger rechtsschenkelblock sonst normales ekg"
+    },
+    {
+      "id": 19439,
+      "findings": [
+        "anterior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 55,
+      "sex": "F",
+      "hr": 62,
+      "report": "sinusrhythmus p-sinistrocardiale linkstyp periphere niederspannung qrs(t) abnorm    anteroseptaler infarkt m\u00d6glich t abnorm in anterioren ableitungen    lateralen ableitungen    inferolateralen ableitungen 4.46                          unbest\u00c4tigter beric"
+    },
+    {
+      "id": 19443,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 81,
+      "sex": "F",
+      "hr": 95,
+      "report": "sinusrhythmus lagetyp normal linksschenkelblock path. repolarisation schlechte r-progression pathologisch"
+    },
+    {
+      "id": 19526,
+      "findings": [
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 83,
+      "sex": "F",
+      "hr": 57,
+      "report": "sinusrhythmus p-verbreiterung linkstyp qrs(t) abnormal    anteroseptaler myokardschaden m\u00d6glich st & t abnormal, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 19535,
+      "findings": [
+        "first_degree_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 25,
+      "sex": "M",
+      "hr": 91,
+      "report": "sinusrhythmus a-v block i lagetyp normal periphere niederspannung linksschenkelblock"
+    },
+    {
+      "id": 19613,
+      "findings": [
+        "first_degree_av_block",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 81,
+      "sex": "F",
+      "hr": 78,
+      "report": "sinusrhythmus a-v block i llt st-hebung asz. avf st-senkung des. v5,v6,i,ii,avl pathologisches ekg"
+    },
+    {
+      "id": 19721,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 67,
+      "sex": "M",
+      "hr": 31,
+      "report": "interponierte ventrikul\u00c4re extrasystole(n) sinus arrhythmie verdacht auf p-sinistrocardiale linkstyp linkshypertrophie qrs(t) abnormal    inferiorer infarkt     alter unbest."
+    },
+    {
+      "id": 19827,
+      "findings": [
+        "first_degree_av_block"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 71,
+      "sex": "F",
+      "hr": 93,
+      "report": "sinusrhythmus a-v block i ueberdrehter linkstyp kompletter lsb"
+    },
+    {
+      "id": 19892,
+      "findings": [
+        "normal_sinus"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 34,
+      "sex": "F",
+      "hr": 84,
+      "report": "sinusrhythmus lagetyp normal normales ekg t-ver\u00c4nderungen neg. in v1"
+    },
+    {
+      "id": 19921,
+      "findings": [
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 75,
+      "sex": "M",
+      "hr": 70,
+      "report": "ventrikul\u00c4re extrasystole(n) sinusrhythmus verdacht auf p-sinistrocardiale lagetyp normal qrs(t) abnorm    inferiorer infarkt     alter unbest. st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung t abnorm in anterioren ableitungen"
+    },
+    {
+      "id": 19956,
+      "findings": [
+        "atrial_fibrillation",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 71,
+      "sex": "F",
+      "hr": 69,
+      "report": "vorhofflimmern/-flattern linkstyp qrs(t) abnorm    inferiorer infarkt     alter unbest. 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 20085,
+      "findings": [
+        "atrial_flutter"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 74,
+      "sex": "F",
+      "hr": 123,
+      "report": "vorhofflimmern/-flattern lagetyp normal st & t abnormal, wahrscheinlich    inferiore isch\u00c4mie oder linksbelastung"
+    },
+    {
+      "id": 20092,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 69,
+      "sex": "M",
+      "hr": 79,
+      "report": "supraventrikul\u00c4re arrhythmie ueberdrehter linkstyp rechtsschenkelblock 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 20272,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "ischemia"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 69,
+      "sex": "F",
+      "hr": 170,
+      "report": "tachykardes vorhofflimmern lagetyp normal unvollst\u00c4ndiger rechtsschenkelblock st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung t abnorm in anterioren ableitungen 4.46"
+    },
+    {
+      "id": 20274,
+      "findings": [
+        "first_degree_av_block",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 76,
+      "sex": "F",
+      "hr": 98,
+      "report": "sinusrhythmus a-v block i ueberdrehter linkstyp unspezifische intraventrikul\u00c4re leitungsst\u00d6rung linkshypertrophie m\u00d6glich qrs(t) abnorm    anterolateraler myokardschaden m\u00d6glich 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 20338,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 66,
+      "sex": "M",
+      "hr": 103,
+      "report": "sinusrhythmus lagetyp normal periphere niederspannung qrs(t) abnormal    inferiorer infarkt     wahrscheinlich alt"
+    },
+    {
+      "id": 20406,
+      "findings": [
+        "atrial_fibrillation"
+      ],
+      "max_level": 1,
+      "n_findings": 1,
+      "age": 58,
+      "sex": "M",
+      "hr": 70,
+      "report": "vorhofflimmern/-flattern lagetyp normal 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 20476,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 84,
+      "sex": "F",
+      "hr": 67,
+      "report": "sinusrhythmus ueberdrehter linkstyp qrs(t) abnormal    anteroseptaler myokardschaden m\u00d6glich    inferiorer infarkt     wahrscheinlich alt t abnormal in hochlateralen ableitungen"
+    },
+    {
+      "id": 20744,
+      "findings": [
+        "inferior_mi",
+        "ischemia",
+        "lbbb",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 4,
+      "age": 81,
+      "sex": "M",
+      "hr": 79,
+      "report": "ventrikul\u00c4re extrasystole(n) sinusrhythmus p-sinistrocardiale lagetyp normal unspezifischer intraventrikul\u00c4rer block qrs(t) abnorm    inferiorer myokardschaden m\u00d6glich 4.46                          unbest\u00c4tigter bericht Edit: IMI 50, LVH 100, ISC, ILBBB, Sokolow 5(IMI 100, LVH 100, ISC, ILBBB)"
+    },
+    {
+      "id": 20953,
+      "findings": [
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 82,
+      "sex": "F",
+      "hr": 109,
+      "report": "tachykardes vorhofflimmern lagetyp normal m\u00c4ssige amplitudenkriterien f\u00dcr linkshypertrophie st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4ti"
+    },
+    {
+      "id": 20954,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 84,
+      "sex": "M",
+      "hr": 68,
+      "report": "sinusrhythmus linkstyp qrs(t) abnormal    inferiorer infarkt     wahrscheinlich alt"
+    },
+    {
+      "id": 21120,
+      "findings": [
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 1,
+      "age": 79,
+      "sex": "M",
+      "hr": 72,
+      "report": "sinus arrhythmie ueberdrehter linkstyp qrs(t) abnormal    inferiorer infarkt     wahrscheinlich alt t abnormal in hochlateralen ableitungen"
+    },
+    {
+      "id": 21148,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 44,
+      "sex": "F",
+      "hr": 66,
+      "report": "sinusrhythmus lagetyp normal linksschenkelblock"
+    },
+    {
+      "id": 21181,
+      "findings": [
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 1,
+      "age": 44,
+      "sex": "F",
+      "hr": 84,
+      "report": "sinusrhythmus lagetyp normal linksschenkelblock"
+    },
+    {
+      "id": 21243,
+      "findings": [
+        "high_grade_av_block",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 78,
+      "sex": "M",
+      "hr": 85,
+      "report": "ventrikul\u00c4re extrasystole(n) vorhofflimmern/-flattern linkstyp unvollst\u00c4ndiger linksschenkelblock qrs(t) abnorm    inferiorer infarkt     alter unbest. st & t abnorm, wahrscheinlich    anteriore isch\u00c4mie oder linksbelastung 4.46                          u"
+    },
+    {
+      "id": 21474,
+      "findings": [
+        "anterior_mi",
+        "inferior_mi",
+        "rbbb"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 81,
+      "sex": "M",
+      "hr": 113,
+      "report": "supraventrikul\u00c4re extrasystole(n) sinusrhythmus ueberdrehter linkstyp rechtsschenkelblock qrs(t) abnorm    inferiorer infarkt     wahrscheinlich alt 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 21533,
+      "findings": [
+        "high_grade_av_block",
+        "lbbb"
+      ],
+      "max_level": 2,
+      "n_findings": 2,
+      "age": 87,
+      "sex": "M",
+      "hr": 69,
+      "report": "idioventrikul\u00c4rrhythmus 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 21540,
+      "findings": [
+        "anterior_mi",
+        "first_degree_av_block"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 72,
+      "sex": "M",
+      "hr": 75,
+      "report": "beschleunigter av-rhythmus lagetyp normal periphere niederspannung st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung 4.46                          unbest\u00c4tigter bericht"
+    },
+    {
+      "id": 21766,
+      "findings": [
+        "high_grade_av_block",
+        "ischemia",
+        "lvh"
+      ],
+      "max_level": 3,
+      "n_findings": 3,
+      "age": 73,
+      "sex": "M",
+      "hr": 129,
+      "report": "ventrikul\u00c4re extrasystole(n) sinustachykardie linkstyp qrs(t) abnorm    anteroseptaler myokardschaden m\u00d6glich st & t abnorm, wahrscheinlich    anterolaterale isch\u00c4mie oder linksbelastung    inferolaterale isch\u00c4mie oder linksbelastung 4.46"
+    },
+    {
+      "id": 21815,
+      "findings": [
+        "first_degree_av_block",
+        "inferior_mi"
+      ],
+      "max_level": 3,
+      "n_findings": 2,
+      "age": 82,
+      "sex": "F",
+      "hr": 67,
+      "report": "sinusrhythmus a-v block i ueberdrehter linkstyp unspezifische intraventrikul\u00c4re leitungsst\u00d6rung qrs(t) abnorm    anteroseptaler infarkt m\u00d6glich    inferiorer infarkt     wahrscheinlich alt 4.46                          unbest\u00c4tigter bericht"
+    }
+  ]
+}

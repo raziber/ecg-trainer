@@ -32,6 +32,14 @@
   <main class="layout">
     <section class="panel controls" aria-label="Game controls">
       <div class="row">
+        <label>Data</label>
+        <div id="dataSourceToggle" class="segmented" role="group" aria-label="Data source">
+          <button type="button" class="seg active" data-source="ptbxl">Real ECG</button>
+          <button type="button" class="seg" data-source="synthetic">Synthetic</button>
+        </div>
+      </div>
+
+      <div class="row">
         <label for="modeSelect">Answer mode</label>
         <select id="modeSelect">
           <option value="mcq">Options</option>
@@ -48,12 +56,12 @@
       </div>
 
       <div class="row">
-        <label for="difficultySelect">Difficulty</label>
-        <select id="difficultySelect">
-          <option value="mixed">Mixed</option>
-          <option value="basic">Basic</option>
-          <option value="advanced">Advanced</option>
-        </select>
+        <label>Level</label>
+        <div id="levelToggle" class="segmented" role="group" aria-label="Level">
+          <button type="button" class="seg active" data-level="1">L1 · Basics</button>
+          <button type="button" class="seg" data-level="2">L2 · Common</button>
+          <button type="button" class="seg" data-level="3">L3 · Full</button>
+        </div>
       </div>
     </section>
 
@@ -73,7 +81,10 @@
     </section>
 
     <section class="panel answer-section" aria-label="Answer area">
-      <div id="mcqArea" class="answer-area"></div>
+      <div id="mcqArea" class="answer-area">
+        <div id="mcqOptions" class="options-grid"></div>
+        <button id="submitMcqBtn" class="primary" type="button" disabled>Submit</button>
+      </div>
 
       <div id="freeTextArea" class="answer-area hidden">
         <label for="freeTextInput">Diagnosis</label>
@@ -82,12 +93,14 @@
       </div>
 
       <div id="feedback" class="feedback neutral">Choose or enter a diagnosis.</div>
+      <div id="reportArea" class="report hidden"></div>
       <div id="explanation" class="explanation"></div>
     </section>
   </main>
 
   <footer>
-    <p>Synthetic ECGs only. Not a medical device and not for patient care.</p>
+    <p>Educational use only. Not a medical device and not for patient care.</p>
+    <p class="muted">Real-data mode uses <a href="https://physionet.org/content/ptb-xl/1.0.3/" target="_blank" rel="noopener">PTB-XL v1.0.3</a> (Wagner et al., CC&nbsp;BY&nbsp;4.0). Synthetic mode shows generated waveforms.</p>
   </footer>
 
   <script>
