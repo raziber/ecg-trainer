@@ -11,6 +11,13 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -18,6 +25,7 @@
     <div class="meta">
       <span>Diagnostic practice</span>
       <span class="score-card" aria-live="polite">score · <strong id="scoreText">0 / 0</strong></span>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">☀</button>
     </div>
   </header>
 
@@ -82,6 +90,29 @@
     <p>Synthetic ECGs only. Not a medical device and not for patient care.</p>
   </footer>
 
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      if (!btn) return;
+      function syncLabel() {
+        var isLight = document.documentElement.getAttribute("data-theme") === "light";
+        btn.textContent = isLight ? "☾" : "☀";
+        btn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+      }
+      syncLabel();
+      btn.addEventListener("click", function () {
+        var isLight = document.documentElement.getAttribute("data-theme") === "light";
+        if (isLight) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem("theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+          localStorage.setItem("theme", "light");
+        }
+        syncLabel();
+      });
+    })();
+  </script>
   <script src="./app.js"></script>
 </body>
 </html>
