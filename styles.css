@@ -98,14 +98,6 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .secondary { background: #eef2f7; color: #1d2939; }
 .secondary:hover { background: #e1e7f0; }
 
-.judge-box {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 10px 12px;
-  display: grid;
-  gap: 8px;
-}
-
 .ecg-header {
   display: flex;
   justify-content: space-between;
@@ -209,7 +201,6 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: end;
   }
-  .judge-box { grid-column: 1 / -1; }
   .canvas-grid.twelve { grid-template-columns: 1fr; }
   .canvas-grid.twelve .ecg-tile canvas { height: 130px; }
 }

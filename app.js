@@ -14,7 +14,7 @@ const ECG = (() => {
       label: "Normal sinus rhythm",
       category: "rhythm",
       difficulty: "basic",
-      aliases: ["normal", "sinus rhythm", "normal sinus"],
+      aliases: ["normal", "sinus rhythm", "normal sinus", "קצב סינוס", "סינוס תקין", "קצב סינוס תקין"],
       explanation: "Regular RR intervals, clear P wave before each narrow QRS, and a physiologic rate."
     },
     {
@@ -22,7 +22,7 @@ const ECG = (() => {
       label: "Atrial fibrillation",
       category: "arrhythmia",
       difficulty: "basic",
-      aliases: ["af", "afib", "atrial fibrillation", "irregularly irregular"],
+      aliases: ["af", "afib", "atrial fibrillation", "irregularly irregular", "פרפור פרוזדורים", "פרפור עליות", "פיברילציה עלייתית"],
       explanation: "Irregularly irregular RR intervals, absent organized P waves, and fibrillatory baseline activity."
     },
     {
@@ -30,7 +30,7 @@ const ECG = (() => {
       label: "Atrial flutter with variable block",
       category: "arrhythmia",
       difficulty: "advanced",
-      aliases: ["flutter", "atrial flutter", "sawtooth", "variable block"],
+      aliases: ["flutter", "atrial flutter", "sawtooth", "variable block", "רפרוף פרוזדורים", "רפרוף עליות"],
       explanation: "Sawtooth flutter waves with ventricular conduction that is not perfectly fixed."
     },
     {
@@ -38,7 +38,7 @@ const ECG = (() => {
       label: "Supraventricular tachycardia",
       category: "arrhythmia",
       difficulty: "basic",
-      aliases: ["svt", "avnrt", "narrow complex tachycardia"],
+      aliases: ["svt", "avnrt", "narrow complex tachycardia", "טכיקרדיה על חדרית", "טכיקרדיה סופרה ונטריקולרית"],
       explanation: "Regular narrow-complex tachycardia with P waves hidden or retrograde."
     },
     {
@@ -52,7 +52,9 @@ const ECG = (() => {
         "v-tach",
         "ventricular tachycardia",
         "wide complex tachycardia",
-        "monomorphic vt"
+        "monomorphic vt",
+        "טכיקרדיה חדרית",
+        "טכיקרדיה רחבת קומפלקס"
       ],
       explanation: "Regular fast wide-complex rhythm with no clear organized P-QRS relationship."
     },
@@ -61,7 +63,19 @@ const ECG = (() => {
       label: "Complete heart block",
       category: "arrhythmia",
       difficulty: "advanced",
-      aliases: ["third degree av block", "complete av block", "complete heart block", "chb"],
+      aliases: [
+        "third degree av block",
+        "complete av block",
+        "complete heart block",
+        "chb",
+        "חסם לב",
+        "חסם לב מלא",
+        "חסימת לב",
+        "חסימת לב מלאה",
+        "חסם עלייתי חדרי מלא",
+        "בלוק לב מלא",
+        "בלוק av מלא"
+      ],
       explanation: "Atria and ventricles beat independently; P waves march through unrelated to QRS complexes."
     },
     {
@@ -69,7 +83,7 @@ const ECG = (() => {
       label: "Inferior STEMI",
       category: "ischemia",
       difficulty: "advanced",
-      aliases: ["inferior stemi", "st elevation mi", "inferior myocardial infarction", "stemi"],
+      aliases: ["inferior stemi", "st elevation mi", "inferior myocardial infarction", "stemi", "סטמי תחתון", "אוטם תחתון", "אוטם עם עליות st"],
       explanation: "ST elevation is strongest in inferior leads II, III, and aVF with reciprocal depression in I/aVL."
     },
     {
@@ -77,7 +91,7 @@ const ECG = (() => {
       label: "Hyperkalemia pattern",
       category: "metabolic",
       difficulty: "advanced",
-      aliases: ["hyperkalemia", "peaked t waves", "tall peaked t waves"],
+      aliases: ["hyperkalemia", "peaked t waves", "tall peaked t waves", "היפרקלמיה", "יתר אשלגן", "גלי t מחודדים"],
       explanation: "Tall narrow peaked T waves with reduced/flattened P waves and mild QRS widening."
     }
   ];
@@ -352,14 +366,11 @@ const els = {
   explanation: document.getElementById("explanation"),
   score: document.getElementById("scoreText"),
   newBtn: document.getElementById("newBtn"),
-  revealBtn: document.getElementById("revealBtn"),
   submitFree: document.getElementById("submitFreeBtn"),
   debugAnswer: document.getElementById("debugAnswer"),
   caseTitle: document.getElementById("caseTitle"),
   caseMeta: document.getElementById("caseMeta"),
   leadBadge: document.getElementById("leadBadge"),
-  judge: document.getElementById("judgeSelect"),
-  judgeStatus: document.getElementById("judgeStatus"),
 };
 
 function chooseCase() {
@@ -476,19 +487,147 @@ function answerMcq(opt, btn) {
   finishAnswer(correct, correct ? "Correct." : `Incorrect. Answer: ${state.current.diagnosis.label}`);
 }
 
-function revealAnswer() {
-  if (!state.current) return;
-  els.explanation.textContent = `${state.current.diagnosis.label}: ${state.current.diagnosis.explanation}`;
-  setFeedback(`Answer: ${state.current.diagnosis.label}`, "warn");
-}
-
 function normalizeAnswer(s) {
   return s
     .toLowerCase()
     .replace(/[-_/]/g, " ")
-    .replace(/[^\w\s]/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+const MEDICAL_TERM_EXPANSIONS = [
+  ["all good", "normal sinus rhythm normal ecg no abnormality"],
+  ["looks good", "normal sinus rhythm normal ecg no abnormality"],
+  ["looks normal", "normal sinus rhythm normal ecg no abnormality"],
+  ["seems normal", "normal sinus rhythm normal ecg no abnormality"],
+  ["normal ecg", "normal sinus rhythm nsr"],
+  ["normal ekg", "normal sinus rhythm nsr"],
+  ["normal tracing", "normal sinus rhythm nsr"],
+  ["no abnormality", "normal sinus rhythm normal ecg"],
+  ["no abnormalities", "normal sinus rhythm normal ecg"],
+  ["nothing abnormal", "normal sinus rhythm normal ecg"],
+  ["everything normal", "normal sinus rhythm normal ecg"],
+  ["fine", "normal sinus rhythm normal ecg"],
+  ["ok", "normal sinus rhythm normal ecg"],
+  ["okay", "normal sinus rhythm normal ecg"],
+  ["normal sinus rhythm", "normal sinus rhythm nsr"],
+  ["sinus rhythm", "sinus rhythm nsr"],
+  ["irregularly irregular", "atrial fibrillation afib irregular"],
+  ["wide complex tachycardia", "ventricular tachycardia vt wide complex"],
+  ["narrow complex tachycardia", "supraventricular tachycardia svt narrow complex"],
+  ["third degree av block", "complete heart block complete av block chb"],
+  ["complete av block", "complete heart block chb"],
+  ["complete heart block", "complete av block chb"],
+  ["inferior myocardial infarction", "inferior stemi st elevation myocardial infarction"],
+  ["st elevation mi", "stemi st elevation myocardial infarction"],
+  ["peaked t waves", "hyperkalemia tall peaked t waves"],
+  ["tall peaked t waves", "hyperkalemia peaked t waves"],
+  ["קצב סינוס תקין", "normal sinus rhythm nsr"],
+  ["קצב סינוס", "sinus rhythm nsr"],
+  ["סינוס תקין", "normal sinus rhythm nsr"],
+  ["אקג תקין", "normal sinus rhythm normal ecg"],
+  ["הכל תקין", "normal sinus rhythm normal ecg"],
+  ["נראה תקין", "normal sinus rhythm normal ecg"],
+  ["אין פתולוגיה", "normal sinus rhythm normal ecg no abnormality"],
+  ["ללא ממצא", "normal sinus rhythm normal ecg no abnormality"],
+  ["ללא ממצאים", "normal sinus rhythm normal ecg no abnormality"],
+  ["בסדר", "normal sinus rhythm normal ecg"],
+  ["פרפור פרוזדורים", "atrial fibrillation afib"],
+  ["פרפור עליות", "atrial fibrillation afib"],
+  ["פיברילציה עלייתית", "atrial fibrillation afib"],
+  ["רפרוף פרוזדורים", "atrial flutter"],
+  ["רפרוף עליות", "atrial flutter"],
+  ["טכיקרדיה על חדרית", "supraventricular tachycardia svt narrow complex"],
+  ["טכיקרדיה סופרה ונטריקולרית", "supraventricular tachycardia svt"],
+  ["טכיקרדיה חדרית", "ventricular tachycardia vt wide complex"],
+  ["טכיקרדיה רחבת קומפלקס", "ventricular tachycardia vt wide complex"],
+  ["חסם עלייתי חדרי מלא", "complete av block complete heart block chb"],
+  ["חסימה עלייתית חדרית מלאה", "complete av block complete heart block chb"],
+  ["חסם לב מלא", "complete heart block complete av block chb"],
+  ["חסימת לב מלאה", "complete heart block complete av block chb"],
+  ["חסימת לב", "complete heart block"],
+  ["חסם לב", "complete heart block"],
+  ["בלוק לב מלא", "complete heart block complete av block chb"],
+  ["בלוק av מלא", "complete av block complete heart block chb"],
+  ["אוטם תחתון", "inferior stemi inferior myocardial infarction"],
+  ["סטמי תחתון", "inferior stemi"],
+  ["אוטם עם עליות st", "stemi st elevation myocardial infarction"],
+  ["עליות st", "st elevation"],
+  ["היפרקלמיה", "hyperkalemia"],
+  ["היפר קלמיה", "hyperkalemia"],
+  ["יתר אשלגן", "hyperkalemia"],
+  ["אשלגן גבוה", "hyperkalemia"],
+  ["גלי t מחודדים", "hyperkalemia peaked t waves"],
+  ["גלי טי מחודדים", "hyperkalemia peaked t waves"],
+  ["מחודדים", "peaked"],
+  ["פרפור", "fibrillation"],
+  ["פיברילציה", "fibrillation"],
+  ["רפרוף", "flutter"],
+  ["פרוזדורים", "atrial"],
+  ["עלייתי", "atrial"],
+  ["עלייתית", "atrial"],
+  ["עליות", "atrial"],
+  ["חדרית", "ventricular"],
+  ["חדרי", "ventricular"],
+  ["טכיקרדיה", "tachycardia"],
+  ["חסם", "block"],
+  ["חסימה", "block"],
+  ["חסימת", "block"],
+  ["בלוק", "block"],
+  ["מלאה", "complete"],
+  ["מלא", "complete"],
+  ["תקין", "normal"],
+  ["סינוס", "sinus"],
+  ["אוטם", "myocardial infarction"],
+  ["תחתון", "inferior"],
+  ["מחודד", "peaked"],
+  ["אשלגן", "potassium hyperkalemia"]
+].map(([source, expansion]) => ({
+  source: normalizeAnswer(source),
+  expansion: normalizeAnswer(expansion)
+})).sort((a, b) => b.source.length - a.source.length);
+
+const EXTRA_DIAGNOSIS_TERMS = {
+  normal_sinus: ["nsr", "regular sinus", "sinus", "normal ecg", "normal ekg", "normal tracing", "all good", "looks good", "no abnormality", "everything normal", "fine", "ok", "okay"],
+  atrial_fibrillation: ["fib", "fibrillation", "irregular rhythm"],
+  atrial_flutter: ["flutter waves", "atrial flutter"],
+  svt: ["psvt", "supraventricular tachycardia", "narrow tachycardia"],
+  ventricular_tachycardia: ["wide tachycardia", "v tach", "vtach"],
+  complete_heart_block: ["av dissociation", "heart block", "av block", "third degree block"],
+  stemi_inferior: ["inferior mi", "st elevation", "stemi"],
+  hyperkalemia: ["hyperkalaemia", "hyper k", "high potassium", "tented t waves"]
+};
+
+const FREE_TEXT_STOP_WORDS = new Set([
+  "a", "an", "and", "or", "the", "this", "that", "with", "without", "likely", "possible",
+  "probable", "pattern", "rhythm", "ecg", "ekg", "diagnosis", "dx", "של", "עם", "ללא",
+  "כנראה", "אולי", "נראה", "קיים", "קיימת", "יש", "אקג", "תרשים", "אבחנה", "תבנית"
+]);
+
+function expandMedicalText(text) {
+  const normalized = normalizeAnswer(text);
+  const expansions = [];
+  for (const item of MEDICAL_TERM_EXPANSIONS) {
+    if (!item.source) continue;
+    const pattern = new RegExp(`(^|\\s)${escapeRegExp(item.source)}(?=\\s|$)`, "u");
+    if (pattern.test(normalized)) expansions.push(item.expansion);
+  }
+  return normalizeAnswer([normalized, ...expansions].join(" "));
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function meaningfulTokens(text) {
+  return normalizeAnswer(text)
+    .split(" ")
+    .filter(token => token && !FREE_TEXT_STOP_WORDS.has(token));
+}
+
+function uniqueValues(values) {
+  return [...new Set(values.filter(Boolean))];
 }
 
 function levenshteinDistance(a, b) {
@@ -524,57 +663,104 @@ function tokenOverlap(answer, candidate) {
   return matches / candidateTokens.length;
 }
 
-function fuzzyJudge(answer, diagnosis) {
-  const normalizedAnswer = normalizeAnswer(answer);
-  const candidates = [diagnosis.label, ...diagnosis.aliases].map(value => ({
-    raw: value,
-    normalized: normalizeAnswer(value)
+function tokenSetScore(answer, candidate) {
+  const answerTokens = meaningfulTokens(answer);
+  const candidateTokens = meaningfulTokens(candidate);
+  if (!answerTokens.length || !candidateTokens.length) return 0;
+
+  const answerSet = new Set(answerTokens);
+  const candidateSet = new Set(candidateTokens);
+  const shared = [...candidateSet].filter(token => answerSet.has(token)).length;
+  const precision = shared / answerSet.size;
+  const recall = shared / candidateSet.size;
+  const jaccard = shared / new Set([...answerSet, ...candidateSet]).size;
+  return Math.max(jaccard, Math.min(precision, recall) * 0.95, recall * 0.86);
+}
+
+function candidateTextsForDiagnosis(diagnosis) {
+  return uniqueValues([
+    diagnosis.label,
+    ...diagnosis.aliases,
+    ...(EXTRA_DIAGNOSIS_TERMS[diagnosis.id] || [])
+  ]).map(raw => ({
+    raw,
+    normalized: normalizeAnswer(raw),
+    expanded: expandMedicalText(raw)
   }));
+}
 
-  const exact = candidates.find(candidate => candidate.normalized === normalizedAnswer);
-  if (exact) {
-    return {
-      correct: true,
-      confidence: 1,
-      method: "exact",
-      acceptedAs: diagnosis.label,
-      reason: exact.raw === diagnosis.label ? "Matched diagnosis label" : `Matched alias: ${exact.raw}`
-    };
-  }
+function scoreDiagnosis(answer, diagnosis) {
+  const normalizedAnswer = normalizeAnswer(answer);
+  const expandedAnswer = expandMedicalText(answer);
+  let best = {
+    diagnosis,
+    raw: diagnosis.label,
+    score: 0,
+    exact: false,
+    reason: `Closest match: ${diagnosis.label}`
+  };
 
-  let best = { raw: diagnosis.label, similarity: 0, overlap: 0 };
-  for (const candidate of candidates) {
-    const similarity = similarityScore(normalizedAnswer, candidate.normalized);
-    const overlap = tokenOverlap(normalizedAnswer, candidate.normalized);
-    if (Math.max(similarity, overlap) > Math.max(best.similarity, best.overlap)) {
-      best = { raw: candidate.raw, similarity, overlap };
+  for (const candidate of candidateTextsForDiagnosis(diagnosis)) {
+    const candidateText = candidate.expanded;
+    const exact = candidate.normalized === normalizedAnswer || candidateText === expandedAnswer;
+    const answerTokens = meaningfulTokens(expandedAnswer);
+    const candidateTokens = meaningfulTokens(candidateText);
+    const phraseMatch = answerTokens.length > 0 && candidateTokens.length >= 2 && (
+      expandedAnswer.includes(candidateText) || candidateText.includes(expandedAnswer)
+    ) ? 0.9 : 0;
+    const similarity = similarityScore(expandedAnswer, candidateText);
+    const overlap = Math.max(
+      tokenOverlap(expandedAnswer, candidateText),
+      tokenSetScore(expandedAnswer, candidateText)
+    );
+    const acronym = candidateTokens.length === 1 && answerTokens.length === 1 && candidateTokens[0] === answerTokens[0];
+    const score = exact || acronym ? 1 : Math.max(phraseMatch, similarity, overlap);
+
+    if (score > best.score || ((exact || acronym) && score === best.score && !best.exact)) {
+      best = {
+        diagnosis,
+        raw: candidate.raw,
+        score,
+        exact: exact || acronym,
+        reason: exact || acronym
+          ? (candidate.raw === diagnosis.label ? "Matched diagnosis label" : `Matched known term: ${candidate.raw}`)
+          : score === phraseMatch
+            ? `Phrase match: ${candidate.raw}`
+            : score === similarity
+              ? `Similar to: ${candidate.raw}`
+              : `Concept match: ${candidate.raw}`
+      };
     }
   }
 
-  const correct = best.similarity >= 0.82 || best.overlap >= 0.75;
-  const confidence = Math.max(best.similarity, best.overlap);
-  const reason = best.similarity >= 0.82
-    ? `Similar to: ${best.raw}`
-    : best.overlap >= 0.75
-      ? `Token overlap with: ${best.raw}`
-      : `Closest match: ${best.raw}`;
+  return best;
+}
+
+function fuzzyJudge(answer, diagnosis) {
+  const ranked = ECG.diagnoses
+    .map(dx => scoreDiagnosis(answer, dx))
+    .sort((a, b) => b.score - a.score);
+
+  const best = ranked[0];
+  const second = ranked[1] || { score: 0, diagnosis: { label: "none" } };
+  const margin = best.score - second.score;
+  const confident = best.exact || (best.score >= 0.86 && margin >= 0.06) || (best.score >= 0.72 && margin >= 0.12);
+  const correct = best.diagnosis.id === diagnosis.id && confident;
+  const reason = best.diagnosis.id === diagnosis.id
+    ? best.reason
+    : `Closest diagnosis: ${best.diagnosis.label}`;
 
   return {
     correct,
-    confidence: Number(confidence.toFixed(2)),
-    method: "fuzzy",
-    acceptedAs: diagnosis.label,
-    reason
+    confidence: Number(best.score.toFixed(2)),
+    method: "concept",
+    acceptedAs: best.diagnosis.label,
+    reason: confident ? reason : `${reason}; too ambiguous`
   };
 }
 
-function setJudgeStatus(text) {
-  els.judgeStatus.textContent = text;
-}
-
 function updateSubmitAvailability() {
-  const semanticSelected = els.judge.value === "transformers";
-  els.submitFree.disabled = semanticSelected && state.classifierPromise && !state.classifierReady && !state.classifierFailed;
+  els.submitFree.disabled = state.classifierPromise && !state.classifierReady && !state.classifierFailed;
 }
 
 function withTimeout(promise, ms) {
@@ -591,12 +777,10 @@ async function ensureClassifier() {
   if (state.classifierFailed) return null;
   if (!navigator.onLine) {
     state.classifierFailed = true;
-    setJudgeStatus("Offline; using fast local matching.");
     return null;
   }
 
   if (!state.classifierPromise) {
-    setJudgeStatus("Loading local AI model...");
     state.classifierPromise = import(TRANSFORMERS_JS_URL).then(module => {
       state.transformersModule = module;
       return module.pipeline(
@@ -611,11 +795,10 @@ async function ensureClassifier() {
   try {
     state.classifier = await withTimeout(state.classifierPromise, 20000);
     state.classifierReady = true;
-    setJudgeStatus("Local AI model ready.");
     return state.classifier;
   } catch (err) {
     state.classifierFailed = true;
-    setJudgeStatus(`${err.message || "Model failed to load."} Fallback: fast local matching.`);
+    console.warn("Browser model failed to load; using local concept matching.", err);
     return null;
   } finally {
     updateSubmitAvailability();
@@ -623,10 +806,12 @@ async function ensureClassifier() {
 }
 
 async function transformersJudge(answer, diagnosis) {
+  const deterministic = fuzzyJudge(answer, diagnosis);
+  if (deterministic.correct) return deterministic;
+
   const classifier = await ensureClassifier();
   if (!classifier) {
-    const fallback = fuzzyJudge(answer, diagnosis);
-    return { ...fallback, reason: `AI unavailable. ${fallback.reason}` };
+    return { ...deterministic, reason: `Browser model unavailable. ${deterministic.reason}` };
   }
 
   try {
@@ -646,8 +831,7 @@ async function transformersJudge(answer, diagnosis) {
     }
 
     if (score < 0.55) {
-      const fallback = fuzzyJudge(answer, diagnosis);
-      return { ...fallback, reason: `AI score inconclusive. ${fallback.reason}` };
+      return { ...deterministic, reason: `Browser model inconclusive. ${deterministic.reason}` };
     }
 
     return {
@@ -658,14 +842,12 @@ async function transformersJudge(answer, diagnosis) {
       reason: topLabel ? `Top semantic match: ${topLabel}` : "No semantic match returned"
     };
   } catch (err) {
-    const fallback = fuzzyJudge(answer, diagnosis);
-    return { ...fallback, reason: `AI check failed. ${fallback.reason}` };
+    return { ...deterministic, reason: `Browser model check failed. ${deterministic.reason}` };
   }
 }
 
 async function judgeFreeText(answer, diagnosis) {
-  if (els.judge.value === "transformers") return transformersJudge(answer, diagnosis);
-  return fuzzyJudge(answer, diagnosis);
+  return transformersJudge(answer, diagnosis);
 }
 
 async function submitFreeText() {
@@ -688,22 +870,12 @@ async function submitFreeText() {
   }
 }
 
-function handleJudgeChange() {
-  if (els.judge.value === "transformers") {
-    ensureClassifier();
-  } else {
-    setJudgeStatus("");
-    updateSubmitAvailability();
-  }
-}
-
 els.newBtn.addEventListener("click", newCase);
-els.revealBtn.addEventListener("click", revealAnswer);
 els.mode.addEventListener("change", renderAnswerMode);
 els.leadMode.addEventListener("change", renderCanvases);
 els.difficulty.addEventListener("change", newCase);
 els.submitFree.addEventListener("click", submitFreeText);
-els.judge.addEventListener("change", handleJudgeChange);
 window.addEventListener("resize", () => renderCanvases());
 
+ensureClassifier();
 newCase();

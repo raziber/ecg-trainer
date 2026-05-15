@@ -45,18 +45,7 @@
         </select>
       </div>
 
-      <div class="judge-box">
-        <label for="judgeSelect">Answer checking</label>
-        <select id="judgeSelect">
-          <option value="fuzzy">Fast local matching</option>
-          <option value="transformers">AI semantic matching - runs in browser</option>
-        </select>
-        <p class="muted">AI semantic matching downloads a small model to your browser. No API key or server is used.</p>
-        <p id="judgeStatus" class="muted" aria-live="polite"></p>
-      </div>
-
       <button id="newBtn" class="primary">New ECG</button>
-      <button id="revealBtn" class="secondary">Reveal answer</button>
     </section>
 
     <section class="panel ecg-section" aria-label="ECG display">
