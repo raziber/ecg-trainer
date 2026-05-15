@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ECG Diagnostic Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>ECG Diagnostic Trainer</h1>
+      <p>Generated ECG interpretation practice for clinicians and students.</p>
+    </div>
+    <div class="score-card" aria-live="polite">
+      <span id="scoreText">0 / 0</span>
+      <small>score</small>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-label="Game controls">
+      <div class="row">
+        <label for="modeSelect">Answer mode</label>
+        <select id="modeSelect">
+          <option value="mcq">Options</option>
+          <option value="free">Free text</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="leadModeSelect">Display</label>
+        <select id="leadModeSelect">
+          <option value="single">Single lead</option>
+          <option value="twelve">12 leads</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="difficultySelect">Difficulty</label>
+        <select id="difficultySelect">
+          <option value="mixed">Mixed</option>
+          <option value="basic">Basic</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+
+      <details class="api-box">
+        <summary>OpenAI judge settings</summary>
+        <p class="muted">Used only for free-text mode. The key stays in this browser. For public teaching, use a backend proxy instead of exposing an API key client-side.</p>
+        <label for="apiKeyInput">OpenAI API key</label>
+        <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" />
+        <label for="modelInput">Model</label>
+        <input id="modelInput" type="text" value="gpt-4.1-mini" />
+        <button id="saveApiBtn" class="secondary">Save locally</button>
+      </details>
+
+      <button id="newBtn" class="primary">New ECG</button>
+      <button id="revealBtn" class="secondary">Reveal answer</button>
+    </section>
+
+    <section class="panel ecg-section" aria-label="ECG display">
+      <div class="ecg-header">
+        <div>
+          <h2 id="caseTitle">Case</h2>
+          <p id="caseMeta" class="muted"></p>
+        </div>
+        <span id="leadBadge" class="badge">Lead II</span>
+      </div>
+      <div id="canvasGrid" class="canvas-grid single"></div>
+    </section>
+
+    <section class="panel answer-section" aria-label="Answer area">
+      <div id="mcqArea" class="answer-area"></div>
+
+      <div id="freeTextArea" class="answer-area hidden">
+        <label for="freeTextInput">Diagnosis</label>
+        <textarea id="freeTextInput" rows="3" placeholder="Example: atrial fibrillation with rapid ventricular response"></textarea>
+        <button id="submitFreeBtn" class="primary">Submit free text</button>
+      </div>
+
+      <div id="feedback" class="feedback neutral">Choose or enter a diagnosis.</div>
+      <div id="explanation" class="explanation"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Synthetic ECGs only. Not a medical device and not for patient care.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
