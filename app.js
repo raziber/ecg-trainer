@@ -444,25 +444,53 @@ function renderCanvases() {
   }
 }
 
+let selectedOptionIndex = -1;
+
 function renderAnswerMode() {
   const free = els.mode.value === "free";
   els.mcqArea.classList.toggle("hidden", free);
   els.freeTextArea.classList.toggle("hidden", !free);
   updateSubmitAvailability();
+  selectedOptionIndex = -1;
 
   if (!free) {
     const grid = document.createElement("div");
     grid.className = "options-grid";
-    for (const opt of state.current.options) {
+    state.current.options.forEach((opt, idx) => {
       const btn = document.createElement("button");
       btn.className = "option-btn";
-      btn.textContent = opt.label;
+      btn.dataset.diagnosisId = opt.id;
+      const key = document.createElement("span");
+      key.className = "option-key";
+      key.textContent = idx + 1;
+      const label = document.createElement("span");
+      label.className = "option-label";
+      label.textContent = opt.label;
+      btn.append(key, label);
       btn.onclick = () => answerMcq(opt, btn);
       grid.appendChild(btn);
-    }
+    });
     els.mcqArea.innerHTML = "";
     els.mcqArea.appendChild(grid);
+  } else {
+    setTimeout(() => els.freeText.focus(), 0);
   }
+}
+
+function selectMcqOption(index) {
+  if (state.answered) return;
+  const buttons = els.mcqArea.querySelectorAll(".option-btn");
+  if (index < 0 || index >= buttons.length) return;
+  selectedOptionIndex = index;
+  buttons.forEach((b, i) => b.classList.toggle("selected", i === index));
+}
+
+function submitSelectedMcq() {
+  if (state.answered || selectedOptionIndex < 0) return;
+  const buttons = els.mcqArea.querySelectorAll(".option-btn");
+  const btn = buttons[selectedOptionIndex];
+  const opt = state.current.options[selectedOptionIndex];
+  if (btn && opt) answerMcq(opt, btn);
 }
 
 function finishAnswer(correct, message) {
@@ -480,8 +508,8 @@ function answerMcq(opt, btn) {
   if (state.answered) return;
   const correct = opt.id === state.current.diagnosis.id;
   document.querySelectorAll(".option-btn").forEach(b => {
-    const dx = ECG.diagnoses.find(d => d.label === b.textContent);
-    if (dx?.id === state.current.diagnosis.id) b.classList.add("correct");
+    b.classList.remove("selected");
+    if (b.dataset.diagnosisId === state.current.diagnosis.id) b.classList.add("correct");
   });
   if (!correct) btn.classList.add("wrong");
   finishAnswer(correct, correct ? "Correct." : `Incorrect. Answer: ${state.current.diagnosis.label}`);
@@ -876,6 +904,39 @@ els.leadMode.addEventListener("change", renderCanvases);
 els.difficulty.addEventListener("change", newCase);
 els.submitFree.addEventListener("click", submitFreeText);
 window.addEventListener("resize", () => renderCanvases());
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    if (state.answered) {
+      e.preventDefault();
+      newCase();
+      return;
+    }
+    if (els.mode.value === "mcq") {
+      if (selectedOptionIndex >= 0) {
+        e.preventDefault();
+        submitSelectedMcq();
+      }
+      return;
+    }
+    if (e.target === els.freeText && !e.shiftKey) {
+      e.preventDefault();
+      submitFreeText();
+    }
+    return;
+  }
+
+  if (els.mode.value !== "mcq" || state.answered) return;
+  const tag = e.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  const digit = Number(e.key);
+  if (Number.isInteger(digit) && digit >= 1 && digit <= 5) {
+    if (digit - 1 < state.current.options.length) {
+      e.preventDefault();
+      selectMcqOption(digit - 1);
+    }
+  }
+});
 
 ensureClassifier();
 newCase();

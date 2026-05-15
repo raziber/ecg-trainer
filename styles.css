@@ -313,6 +313,24 @@ button:disabled:hover { background: var(--surface); color: var(--text); }
   color: var(--err-fg);
 }
 .option-btn.correct:hover, .option-btn.wrong:hover { color: inherit; }
+.option-btn.selected {
+  background: var(--line2);
+  border-color: var(--text);
+  color: var(--text);
+}
+.option-key {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 8px;
+  min-width: 12px;
+}
+.option-btn.selected .option-key,
+.option-btn.correct .option-key,
+.option-btn.wrong .option-key,
+.option-btn:hover .option-key { color: inherit; }
 
 .hidden { display: none !important; }
 
