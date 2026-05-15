@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .venv/
+# Intermediate per-record binaries — regenerable via scripts/build_ptbxl_data.py.
+# Only data/data.js (the bundled runtime artifact) is checked in.
+data/records/

@@ -271,6 +271,10 @@ def main() -> int:
     (out / "index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
     print(f"Wrote {out / 'index.json'} with {len(index_records)} records",
           flush=True)
+
+    # Inline everything into data/data.js so the site works over file:// too.
+    from bundle_to_js import bundle
+    bundle(out)
     return 0
 
 

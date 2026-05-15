@@ -421,75 +421,54 @@ function buildSyntheticCase(level) {
 /* PTB-XL data layer                                                  */
 /* ------------------------------------------------------------------ */
 
-const PTBXL_INDEX_URL = "data/index.json";
-const PTBXL_RECORD_URL = id => `data/records/${id}.bin`;
+// PTB-XL data is bundled inline by scripts/bundle_to_js.py and loaded as a
+// <script src="data/data.js"> before this file, exposing window.PTBXL_DATA.
+// This lets the site work over file:// without a server.
 
 const ptbxl = {
-  index: null,
-  indexPromise: null,
-  failed: false,
-  prefetch: null,           // { id, levelKey, case: Promise<case> }
   recordCache: new Map(),   // id → decoded {leads, duration}
 };
 
-async function loadPtbxlIndex() {
-  if (ptbxl.index) return ptbxl.index;
-  if (ptbxl.failed) return null;
-  if (!ptbxl.indexPromise) {
-    ptbxl.indexPromise = fetch(PTBXL_INDEX_URL, { cache: "force-cache" })
-      .then(r => {
-        if (!r.ok) throw new Error(`index ${r.status}`);
-        return r.json();
-      })
-      .then(idx => {
-        ptbxl.index = idx;
-        return idx;
-      })
-      .catch(err => {
-        ptbxl.failed = true;
-        console.warn("PTB-XL index unavailable:", err);
-        return null;
-      });
-  }
-  return ptbxl.indexPromise;
+function getPtbxlData() {
+  return typeof window !== "undefined" ? window.PTBXL_DATA || null : null;
 }
 
-function eligibleRecords(index, level) {
-  if (!index || !Array.isArray(index.records)) return [];
-  const maxLevel = level;
-  return index.records.filter(r => {
-    if (r.max_level > maxLevel) return false;
+function eligibleRecords(data, level) {
+  if (!data || !Array.isArray(data.records)) return [];
+  return data.records.filter(r => {
+    if (r.max_level > level) return false;
     if (level === 1 && r.n_findings !== 1) return false;
     if (level === 2 && r.n_findings > 3) return false;
     return true;
   });
 }
 
-async function decodeRecord(id, index) {
-  if (ptbxl.recordCache.has(id)) return ptbxl.recordCache.get(id);
-  const res = await fetch(PTBXL_RECORD_URL(id), { cache: "force-cache" });
-  if (!res.ok) throw new Error(`record ${id} → ${res.status}`);
-  const buf = await res.arrayBuffer();
-  const n = index.n_samples;
-  const view = new DataView(buf);
-  const scale = index.scale || 1000;
+function base64ToInt16(b64) {
+  const bin = atob(b64);
+  const len = bin.length;
+  const buf = new Uint8Array(len);
+  for (let i = 0; i < len; i++) buf[i] = bin.charCodeAt(i);
+  return new Int16Array(buf.buffer, buf.byteOffset, len >> 1);
+}
+
+function decodeRecord(rec, data) {
+  if (ptbxl.recordCache.has(rec.id)) return ptbxl.recordCache.get(rec.id);
+  const raw = base64ToInt16(rec.data);
+  const n = data.n_samples;
+  const scale = data.scale || 1000;
   const leads = {};
-  // Layout: lead-major int16 little-endian, in index.lead_order.
-  for (let l = 0; l < index.n_leads; l++) {
-    const name = index.lead_order[l];
+  for (let l = 0; l < data.n_leads; l++) {
+    const name = data.lead_order[l];
     const y = new Float64Array(n);
-    const offset = l * n * 2;
-    for (let i = 0; i < n; i++) {
-      y[i] = view.getInt16(offset + i * 2, true) / scale;
-    }
+    const base = l * n;
+    for (let i = 0; i < n; i++) y[i] = raw[base + i] / scale;
     const t = new Float64Array(n);
-    const dt = 1 / (index.sample_rate || FS);
+    const dt = 1 / (data.sample_rate || FS);
     for (let i = 0; i < n; i++) t[i] = i * dt;
     leads[name] = { t, y };
   }
-  const decoded = { leads, duration: n / (index.sample_rate || FS) };
-  ptbxl.recordCache.set(id, decoded);
-  // Cap cache to ~20 records.
+  const decoded = { leads, duration: n / (data.sample_rate || FS) };
+  ptbxl.recordCache.set(rec.id, decoded);
   if (ptbxl.recordCache.size > 20) {
     const oldest = ptbxl.recordCache.keys().next().value;
     ptbxl.recordCache.delete(oldest);
@@ -497,22 +476,17 @@ async function decodeRecord(id, index) {
   return decoded;
 }
 
-function pickPtbxlRecord(level, excludeId = null) {
-  const eligible = eligibleRecords(ptbxl.index, level);
+function buildPtbxlCase(level, excludeId = null) {
+  const data = getPtbxlData();
+  if (!data) return null;
+  const eligible = eligibleRecords(data, level);
   if (eligible.length === 0) return null;
   let pool = eligible;
   if (excludeId != null && eligible.length > 1) {
     pool = eligible.filter(r => r.id !== excludeId);
   }
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-async function buildPtbxlCase(level, excludeId = null) {
-  const index = await loadPtbxlIndex();
-  if (!index) return null;
-  const meta = pickPtbxlRecord(level, excludeId);
-  if (!meta) return null;
-  const decoded = await decodeRecord(meta.id, index);
+  const meta = pool[Math.floor(Math.random() * pool.length)];
+  const decoded = decodeRecord(meta, data);
   return {
     source: "ptbxl",
     recordId: meta.id,
@@ -528,29 +502,6 @@ async function buildPtbxlCase(level, excludeId = null) {
     },
     report: meta.report || null,
   };
-}
-
-function ptbxlPrefetch(level, excludeId = null) {
-  if (ptbxl.failed) return;
-  const key = `${level}|${excludeId ?? ""}`;
-  if (ptbxl.prefetch && ptbxl.prefetch.levelKey === key) return;
-  ptbxl.prefetch = {
-    levelKey: key,
-    promise: buildPtbxlCase(level, excludeId).catch(err => {
-      console.warn("Prefetch failed:", err);
-      return null;
-    }),
-  };
-}
-
-async function takePrefetchedOrBuild(level, excludeId = null) {
-  if (ptbxl.prefetch) {
-    const p = ptbxl.prefetch.promise;
-    ptbxl.prefetch = null;
-    const c = await p;
-    if (c) return c;
-  }
-  return buildPtbxlCase(level, excludeId);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1085,12 +1036,13 @@ async function newCase() {
     if (state.mode === "synthetic") {
       c = buildSyntheticCase(state.level);
     } else {
-      c = await takePrefetchedOrBuild(state.level, previousId);
+      c = buildPtbxlCase(state.level, previousId);
       if (!c) {
         state.loading = false;
+        const dataMissing = !getPtbxlData();
         setFeedback(
-          ptbxl.failed
-            ? "Real-data mode requires running scripts/build_ptbxl_data.py. Switch to Synthetic for now."
+          dataMissing
+            ? "Real ECG mode needs data/data.js. Run scripts/build_ptbxl_data.py then scripts/bundle_to_js.py — or switch to Synthetic."
             : "No eligible records for this level.",
           "warn"
         );
@@ -1113,10 +1065,6 @@ async function newCase() {
   setFeedback("Choose or enter a diagnosis.");
   renderCanvases();
   renderAnswerMode();
-
-  if (state.mode === "ptbxl") {
-    setTimeout(() => ptbxlPrefetch(state.level, c.recordId), 0);
-  }
 }
 
 function finishAnswer(correct, message) {
@@ -1273,7 +1221,6 @@ function setMode(mode) {
   state.selectedIds.clear();
   syncToggles();
   updateScore();
-  if (mode === "ptbxl") loadPtbxlIndex();
   newCase();
 }
 
@@ -1281,8 +1228,6 @@ function setLevel(level) {
   if (level === state.level) return;
   state.level = level;
   writeStored(STORAGE_KEYS.level, String(level));
-  // Invalidate any prefetched record that doesn't match the new level.
-  ptbxl.prefetch = null;
   syncToggles();
   newCase();
 }
@@ -1348,6 +1293,5 @@ document.addEventListener("keydown", (e) => {
 
 syncToggles();
 updateScore();
-if (state.mode === "ptbxl") loadPtbxlIndex();
 ensureClassifier();
 newCase();
